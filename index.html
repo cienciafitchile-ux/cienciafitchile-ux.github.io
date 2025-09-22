@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CienciaFit</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #1a202c; /* Fondo oscuro para todo el cuerpo */
+            color: #f8fafc; /* Texto claro para todo el cuerpo */
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .logo-icon {
+            height: 50px;
+            width: auto;
+        }
+        .ciencia {
+            color: white;
+        }
+        .fit {
+            color: #38bdf8;
+        }
+        .azul-acero {
+            background-color: #60a5fa;
+            border: 2px solid #4e8ccf;
+        }
+        .azul-acero:hover {
+            background-color: #4e8ccf;
+            border-color: #3b6da3;
+        }
+        .oro-metalico {
+            background-image: linear-gradient(to bottom, #b8860b, #d4a373, #b8860b);
+            color: white;
+            border: 2px solid #a0522d;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            background-size: 300% 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .oro-metalico:hover {
+            background-image: linear-gradient(to bottom, #c09115, #e0b984, #c09115);
+            border-color: #8b4513;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        .oro-metalico::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+            animation: brillo-movimiento 3s linear infinite;
+            transform: translateX(-100%);
+        }
+        @keyframes brillo-movimiento {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        .premium {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            border-width: 3px;
+        }
+
+        /* Estilos para la imagen de fondo */
+        #inicio {
+            background-image: url('Fondo1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            min-height: 100vh;
+            background-size: 110% auto; /* Nuevo estilo para expandir la imagen horizontalmente */
+        }
+
+        /* Añadir overlay oscuro para mejor legibilidad si es necesario */
+        #inicio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 24, 39, 0.6);
+            z-index: 0;
+        }
+
+        #inicio .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Estilos para la ventana modal (información del servicio) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #1f2937;
+            color: #f8fafc;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 1rem;
+            border: 1px solid #374151;
+            width: 90%;
+            max-width: 1200px;
+            min-height: 400px; /* Altura mínima de 200px */
+            max-height: 80vh;  /* Altura máxima del 80% de la ventana */
+            overflow-y: auto; /* Permite el scroll si el contenido se desborda */
+            position: relative;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #374151;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #cbd5e0;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-button:hover {
+            color: #f8fafc;
+        }
+
+        .modal-body {
+            margin-bottom: 1rem;
+            line-height: 1.75;
+        }
+
+        .modal-body ul {
+            list-style: disc;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+        }
+
+        .modal-footer {
+            text-align: right;
+        }
+
+        .modal-footer button {
+            background-color: #60a5fa;
+            color: #f8fafc;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .modal-footer button:hover {
+            background-color: #4e8ccf;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+
+        /* Estilos para el formulario de contacto */
+        #contact-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px; /* Ajusta el ancho máximo del formulario */
+            margin: 0 auto; /* Centra el formulario */
+        }
+
+        #contact-form label {
+            margin-top: 1rem;
+            color: #f8fafc;
+            font-weight: 600;
+            width: 100%;
+            text-align: left;
+        }
+
+        #contact-form input, #contact-form textarea {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            background-color: #1f2937;
+            color: #f8fafc;
+            margin-top: 0.5rem;
+            width: 100%;
+            transition: border-color 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        #contact-form input:focus, #contact-form textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+        }
+
+        #contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        #contact-form button {
+            margin-top: 2rem;
+            background-color: #60a5fa;
+            color: #f8fafc;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        #contact-form button:hover {
+            background-color: #4e8ccf;
+        }
+
+        #contact-form .error-message {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* Estilos para el contenedor del formulario */
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* --- Estilos del Calendario de Reservas (dentro del modal) --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            color: #9ca3af;
+        }
+        .day-cell {
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px; /* Altura fija para un tamaño de celda consistente */
+            width: 100%; /* Asegura que ocupe todo el ancho de su columna de cuadrícula */
+        }
+        .day-cell:hover:not(.disabled):not(.selected) {
+            background-color: #2d3748; /* bg-gray-800 */
+            transform: translateY(-2px);
+        }
+        .day-cell.selected {
+            background-color: #3b82f6; /* bg-blue-500 */
+            color: white;
+            font-weight: 700;
+        }
+        .day-cell.current-day {
+            border: 2px solid #3b82f6; /* Borde azul para el día actual */
+        }
+        .day-cell.disabled {
+            color: #4a5568; /* gray-600 */
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .time-slot {
+            padding: 0.75rem 1rem;
+            background-color: #2d3748; /* bg-gray-800 */
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            text-align: center;
+        }
+        .time-slot:hover:not(.selected):not(.booked) {
+            background-color: #4a5568; /* bg-gray-700 */
+            transform: translateY(-2px);
+        }
+        .time-slot.selected {
+            background-color: #10b981; /* bg-emerald-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .time-slot.booked {
+            background-color: #dc2626; /* bg-red-600 */
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        /* Modales de Confirmación/Éxito/Error para el Calendario */
+        .calendar-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* Asegura que esté por encima de otros elementos */
+        }
+        .calendar-modal-content {
+            background-color: #1f2937; /* bg-gray-800 */
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            /* Ajustes para el tamaño del calendario */
+            max-height: 90vh; /* Limita la altura máxima del modal */
+            overflow-y: auto; /* Permite el scroll si el contenido excede la altura máxima */
+        }
+        .calendar-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold; /* Added for 'x' */
+            cursor: pointer;
+            color: #cbd5e0;
+            transition: color 0.2s ease;
+        }
+        .calendar-close-button:hover {
+            color: #f8fafc;
+        }
+        .calendar-input, .calendar-select, .calendar-textarea {
+            background-color: #2d3748; /* bg-gray-800 */
+            border: 1px solid #4a5568; /* border-gray-700 */
+            color: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        .calendar-input:focus, .calendar-select:focus, .calendar-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        .calendar-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .calendar-btn-primary {
+            background-color: #3b82f6; /* bg-blue-500 */
+            color: white;
+        }
+        .calendar-btn-primary:hover {
+            background-color: #2563eb; /* bg-blue-600 */
+        }
+        .calendar-btn-secondary {
+            background-color: #4a5568; /* bg-gray-700 */
+            color: white;
+        }
+        .calendar-btn-secondary:hover {
+            background-color: #2d3748; /* bg-gray-800 */
+        }
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #3b82f6;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <header class="bg-gray-900 sticky top-0 z-50 shadow-md rounded-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="logo flex items-center">
+                <img src="Logo.png" alt="Logo CienciaFit" class="logo-icon mr-2" />
+                <h1 class="text-2xl font-bold"><span class="ciencia">Ciencia</span><span class="fit">Fit</span></h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#inicio" class="hover:text-blue-300 transition duration-300 text-white no-underline">Inicio</a></li>
+                    <li><a href="#servicios" class="hover:text-blue-300 transition duration-300 text-white no-underline">Servicios</a></li>
+                    <li><a href="#sobre-mi" class="hover:text-blue-300 transition duration-300 text-white no-underline">Sobre mí</a></li>
+                    <li><a href="#contacto" class="hover:text-blue-300 transition duration-300 text-white no-underline">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="md:hidden">
+                <button id="hamburger-btn" class="text-white focus:outline-none" aria-label="Menú">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+                <div id="mobile-menu" class="hidden fixed top-0 left-0 w-full h-full bg-gray-900/90 z-50 flex flex-col items-center justify-center">
+                    <button id="close-menu-btn" class="absolute top-6 right-6 text-white focus:outline-none" aria-label="Cerrar menú">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <nav class="flex flex-col items-center space-y-8">
+                        <a href="#inicio" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Inicio</a>
+                        <a href="#servicios" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Servicios</a>
+                        <a href="#sobre-mi" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Sobre mí</a>
+                        <a href="#contacto" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Contacto</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="py-20 px-4 flex flex-col items-center justify-center rounded-md">
+        <div class="container mx-auto text-center">
+            <h1 class="text-5xl font-bold text-white mb-4"><span class="ciencia">Ciencia</span><span class="fit">Fit</span></h1>
+            <p class="text-gray-300 text-xl mb-8">Entrenamiento basado en ciencia, resultados reales.</p>
+            <button onclick="window.location.href='#contacto'" class="azul-acero text-white font-semibold py-3 px-6 rounded-full transition duration-300">
+                Reserva una sesión
+            </button>
+        </div>
+    </section>
+
+    <section id="servicios" class="bg-gray-900 py-16 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-semibold text-white mb-12">Nuestros Servicios</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <img src="Icono1.png" alt="Icono Servicio 1" class="mr-2 h-8 w-8" />
+                        <span class="pl-2">CienciaFit - Evaluación física</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">Evaluación completa de tu composición corporal con bioimpedancia, análisis científico de resultados y recomendaciones iniciales personalizadas.</p>
+                    <button
+                        data-service="1"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
+                        Información
+                    </button>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                         <img src="Icono2.png" alt="Icono Servicio 2" class="mr-2 h-8 w-8" />
+                         <span class="pl-2">CienciaFit - Rutina a tu medida</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">Diseño de una rutina de entrenamiento a medida según tus objetivos (hipertrofia, rendimiento, salud o recomposición corporal) con respaldo científico.</p>
+                     <button
+                        data-service="2"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
+                        Información
+                    </button>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <img src="Icono3.png" alt="Icono Servicio 3" class="mr-2 h-8 w-8" />
+                        <span class="pl-2">CienciaFit - Orientación nutricional</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">Orientación nutricional deportiva basada en datos, con recomendaciones personalizadas y estrategias alimenticias para tu entrenamiento.</p>
+                    <button
+                        data-service="3"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
+                        Información
+                    </button>
+                </div>
+            </div>
+            <div class="mt-8 bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10 premium">
+                 <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <img src="Icono4.png" alt="Icono Servicio Premium" class="mr-2 h-8 w-8" />
+                        <span class="pl-2">CienciaFit — Pack Premium</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">Programa premium con mediciones periódicas, análisis de progresos, elaboración de rutina, sesiones educativas personalizadas, asesoría nutricional y acompañamiento inicial en rutinas (enseñar la correcta ejecución del ejercicio, corregir posturas y tecnicas para prevenir lesiones, expicar proposito y detalle de la rutina). Incluye informes, gráficas y soporte exclusivo.</p>
+                    <button
+                        data-service="4"
+                        class="oro-metalico text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
+                        Información
+                    </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="bg-gray-900 py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-semibold text-white mb-8 text-center">Sobre mí</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="rounded-xl overflow-hidden shadow-lg border border-white/10">
+                    <img src="Foto1.png" alt="Entrenador CienciaFit" class="w-full" />
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-blue-300 mb-2">
+                        <span class="font-bold">Scientific Coach®</span>
+                    </h3>
+                    <p class="text-gray-300 text-lg mb-6">
+                        Mi enfoque está basado en evidencia sólida. Aplico principios científicos rigurosos al entrenamiento, la nutrición y el análisis corporal avanzado para transformar datos precisos en decisiones estratégicas y planes de acción efectivos.
+                    </p>
+
+                    <div class="bg-white/5 backdrop-blur-md rounded-lg shadow-md p-6 border border-white/10 mb-6">
+                        <h4 class="text-xl font-semibold text-white mb-3">🎓 Formación académica</h4>
+                        <ul class="list-disc list-inside text-gray-300">
+                            <li class="mb-1">Grado Superior en Preparación Física</li>
+                            <li class="mb-1">Titulado en ciencias de la tierra / Geólogo</li>
+                            <li>Certificación en Nutrición Deportiva</li>
+                        </ul>
+                    </div>
+
+                    <p class="text-gray-300 text-sm mt-6 italic">
+                        Mi formación científica no cambió, solo el enfoque: antes estudiaba el planeta tierra, ahora te estudio a ti.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="bg-gray-900 py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-semibold text-white mb-8 text-center">Ubicación y Contacto</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 text-gray-300 text-lg border border-gray-700">
+                    <h3 class="text-xl font-semibold text-white mb-4">Información de Contacto</h3>
+                    <p class="mb-2">Email: info@cienciafit.com</p>
+                    <p>Teléfono: +123 456 7890</p>
+                    
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">Nuestra Ubicación</h3>
+                    <p class="mb-4">General Bustamante 1015, Ñuñoa, Chile</p>
+                    
+                    <div class="mt-6 rounded-2xl overflow-hidden shadow-lg border border-gray-300 w-full h-[350px] bg-gray-800">
+                        <iframe 
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            allowfullscreen
+                            src="https://maps.google.com/maps?q=General+Bustamante+1015,+Ñuñoa,+Chile&z=17&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <form id="contact-form" method="POST" action="https://formspree.io/f/mrbyzjwo">
+                        <label for="name">Nombre:</label>
+                        <input type="text" id="name" name="name" required>
+                        <div id="name-error" class="error-message"></div>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                        <div id="email-error" class="error-message"></div>
+                        <label for="subject">Asunto:</label>
+                        <input type="text" id="subject" name="subject" required>
+                        <div id="subject-error" class="error-message"></div>
+                        <label for="message">Mensaje:</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <div id="message-error" class="error-message"></div>
+                        <button type="submit" class="mt-6">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+            <div class="flex justify-center space-x-8 mt-8">
+                <a href="https://www.instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer"
+                class="hover:opacity-80 transition duration-300">
+                    <img src="icono5-2.png" alt="Instagram" class="social-icon w-10 h-10 rotate-on-hover">
+                </a>
+
+                <a href="TU_LINK_YOUTUBE" target="_blank" rel="noopener noreferrer"
+                class="hover:opacity-80 transition duration-300">
+                    <img src="icono6.png" alt="YouTube"
+                        class="social-icon w-12 h-12">
+                </a>
+
+                <a href="https://www.tiktok.com/@tu_usuario" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center bg-white rounded-full shadow-md w-11 h-11">
+                    <img src="icono7-2.png" alt="TikTok" class="w-10 h-10">
+                </a>
+
+                <a href="https://www.tublog.com" target="_blank" rel="noopener noreferrer"
+                class="hover:opacity-80 transition duration-300">
+                    <img src="icono-blog2.png" alt="Blog" class="social-icon w-12 h-12">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Información del Servicio</h2>
+                <span class="close-button" id="close-info-modal-btn">×</span>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                </div>
+            <div class="modal-footer">
+                <button id="modal-agendar-servicio-btn" data-service-name="">Agendar Servicio</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calendar-popup-modal" class="calendar-modal-overlay hidden">
+        <div class="calendar-modal-content">
+            <span class="calendar-close-button" id="closeCalendarXBtn">×</span>
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-300">Selecciona tu Hora</h2>
+
+            <p id="userIdDisplay" class="text-sm text-gray-400 text-center mb-4"></p>
+
+            <div class="flex justify-between items-center mb-6">
+                <button id="prevMonth" class="calendar-btn-secondary px-4 py-2 rounded-lg">< Anterior</button>
+                <h2 id="currentMonthYear" class="text-2xl font-semibold text-white"></h2>
+                <button id="nextMonth" class="calendar-btn-secondary px-4 py-2 rounded-lg">Siguiente ></button>
+            </div>
+
+            <div class="calendar-grid mb-4">
+                <div class="day-header">Lun</div>
+                <div class="day-header">Mar</div>
+                <div class="day-header">Mié</div>
+                <div class="day-header">Jue</div>
+                <div class="day-header">Vie</div>
+                <div class="day-header">Sáb</div>
+                <div class="day-header">Dom</div>
+            </div>
+
+            <div id="calendarDays" class="calendar-grid">
+                </div>
+
+            <div id="loadingSpinner" class="hidden flex justify-center items-center mt-8">
+                <div class="spinner"></div>
+                <p class="ml-3 text-gray-400">Cargando disponibilidad...</p>
+            </div>
+
+            <div id="timeSlotsSection" class="mt-8 pt-6 border-t border-gray-700 hidden">
+                <h3 class="text-2xl font-semibold mb-4 text-white text-center">Horarios disponibles para <span id="selectedDateDisplay"></span></h3>
+                <div id="timeSlotsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    </div>
+                <p id="noTimeSlotsMessage" class="text-center text-gray-400 mt-4 hidden">No hay horarios disponibles para la fecha seleccionada.</p>
+            </div>
+
+            <div id="bookingModal" class="calendar-modal-overlay hidden">
+                <div class="calendar-modal-content">
+                    <span class="calendar-close-button" id="closeBookingFormModalBtn">×</span>
+                    <h3 class="text-2xl font-semibold mb-6 text-white text-center">Confirmar Reserva</h3>
+                    <form id="bookingForm" class="space-y-4">
+                        <div>
+                            <label for="serviceSelect" class="block text-sm font-medium text-gray-300">Servicio:</label>
+                            <select id="serviceSelect" name="service" required class="calendar-select">
+                                </select>
+                        </div>
+                        <div>
+                            <label for="bookingDate" class="block text-sm font-medium text-gray-300">Fecha:</label>
+                            <input type="text" id="bookingDate" name="date" readonly class="calendar-input cursor-not-allowed">
+                        </div>
+                        <div>
+                            <label for="bookingTime" class="block text-sm font-medium text-gray-300">Hora:</label>
+                            <input type="text" id="bookingTime" name="time" readonly class="calendar-input cursor-not-allowed">
+                        </div>
+                        <div>
+                            <label for="clientName" class="block text-sm font-medium text-gray-300">Tu Nombre:</label>
+                            <input type="text" id="clientName" name="name" placeholder="Ej: Juan Pérez" required class="calendar-input">
+                        </div>
+                        <div>
+                            <label for="clientPhone" class="block text-sm font-medium text-gray-300">Número de Celular:</label>
+                            <input type="tel" id="clientPhone" name="phone" placeholder="Ej: +56912345678" required class="calendar-input">
+                        </div>
+                        <div>
+                            <label for="clientEmail" class="block text-sm font-medium text-gray-300">Tu Email (opcional):</label>
+                            <input type="email" id="clientEmail" name="email" placeholder="Ej: tu.email@example.com" class="calendar-input">
+                        </div>
+                        <div class="flex justify-end space-x-4 mt-6">
+                            <button type="button" id="cancelBookingFormBtn" class="calendar-btn-secondary">Cancelar</button>
+                            <button type="submit" class="calendar-btn-primary">Confirmar Reserva</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="successModal" class="calendar-modal-overlay hidden">
+                <div class="calendar-modal-content text-center">
+                    <h3 class="text-2xl font-semibold mb-4 text-white">¡Reserva Confirmada!</h3>
+                    <p class="text-gray-300 mb-6">Tu reserva para el servicio <span id="confirmedService"></span> el <span id="confirmedDate"></span> a las <span id="confirmedTime"></span> ha sido registrada.</p>
+                    <button type="button" id="closeSuccessModalBtn" class="calendar-btn-primary">Cerrar</button>
+                </div>
+            </div>
+
+            <div id="errorModal" class="calendar-modal-overlay hidden">
+                <div class="calendar-modal-content text-center">
+                    <h3 class="text-2xl font-semibold mb-4 text-red-400">¡Error en la Reserva!</h3>
+                    <p id="errorMessage" class="text-gray-300 mb-6"></p>
+                    <button type="button" id="closeErrorModalBtn" class="calendar-btn-primary">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script type="module">
+    // Importar módulos de Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, query, where, getDocs, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Envuelve todo el código JavaScript en un listener DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("Debug: DOMContentLoaded - El DOM está completamente cargado y parseado.");
+
+        // --- Información de los servicios ---
+        const servicioInfo = {
+            1: {
+                nombre: "CienciaFit - Evaluación física",
+                descripcion: "Este servicio es la puerta de entrada a tu transformación. A través de una medición profesional con bioimpedancia y un análisis detallado de tus resultados, te ayudaremos a entender cómo está compuesto realmente tu cuerpo, más allá del peso en la balanza.",
+                detalles: [
+                    "Medición corporal completa con balanza de bioimpedancia: Porcentaje de grasa corporal, Porcentaje de masa muscular, Porcentaje de agua corporal, Metabolismo basal, Edad metabólica, Peso ideal estimado, Masa ósea",
+                    "Interpretación científica de los resultados: Análisis personalizado de cada dato. Explicación de qué significa cada valor para tu salud, rendimiento y objetivos. Comparación con rangos óptimos basados en evidencia científica.",
+                    "Informe digital CienciaFit: Documento visual y sencillo que resume tus resultados. Recomendaciones iniciales personalizadas para mejorar tu composición corporal y rendimiento. Conceptos básicos explicados de forma clara para que entiendas lo que ocurre en tu cuerpo.",
+                    "Plan de acción sugerido: Sugerencias de próximos pasos: tipo de entrenamiento ideal, hábitos de alimentación, hidratación y sueño, según tus resultados."
+                ],
+                paraQuien: "Personas que quieren conocer su estado real antes de empezar a entrenar o cambiar hábitos. Deportistas que buscan controlar su evolución con datos reales. Cualquiera que desee un diagnóstico preciso y comprensible de su composición corporal.",
+                Modalidad: "Presencial u online (en caso de que poseas bioimpedancia)"
+            },
+            2: {
+                nombre: "CienciaFit – Rutina a tu medida",
+                descripcion: "Este servicio es un laboratorio de entrenamiento adaptado a tu cuerpo, objetivos y estilo de vida. Con base en tus datos, nivel actual y metas específicas, diseño un plan de entrenamiento completamente personalizado, fundamentado en evidencia científica y metodologías probadas.",
+                detalles: [
+                    "Entrevista inicial: Objetivos personales, Nivel actual de condición física, Tiempo disponible, historial deportivo y limitaciones físicas, Gustos, preferencias y contexto.",
+                    "Diseño de plan de entrenamiento 100% personalizado: Rutina estructurada con ejercicios adaptados a tu nivel y recursos. Indicaciones de series, repeticiones, tiempos de descanso y progresión. Distribución semanal optimizada.",
+                    "Justificación científica de tu programa: Explicación clara y profesional de por qué se usan ciertos métodos, rangos de repeticiones, progresiones o combinaciones de ejercicios. Relación directa entre lo que haces y los resultados que buscas.",
+                    "Material complementario: Fichas o videos explicativos de los ejercicios (según disponibilidad). Consejos de técnica, respiración y control de cargas. Estrategias de recuperación y movilidad.",
+                    "Revisión mensual o quincenal (opcional): Ajustes según progresos, sensaciones y datos de bioimpedancia."
+                ],
+                paraQuien: "Personas que buscan un plan estructurado y seguro para empezar a entrenar o mejorar su rendimiento. Deportistas que desean optimizar su programa con respaldo científico. Quienes se han estancado o lesionado por rutinas genéricas o mal diseñadas.",
+            },
+            3: {
+                nombre: "CienciaFit – Orientación nutricional",
+                descripcion: "Una asesoría enfocada en potenciar tu rendimiento físico y alcanzar tus objetivos corporales a través de estrategias nutricionales deportivas seguras, basadas en evidencia científica. No es una dieta médica, sino una guía inteligente y adaptada para que uses la nutrición como combustible para tu cuerpo y tu entrenamiento.",
+                detalles: [
+                    "Entrevista inicial: Objetivos físicos y deportivos. Hábitos alimenticios actuales. Historial de salud y restricciones alimentarias. Preferencias, estilo de vida y disponibilidad de alimentos.",
+                    "Cálculo estimado de requerimientos energéticos: Basado en tus datos personales, actividad física y mediciones de bioimpedancia. Estimación de calorías, proteínas, carbohidratos y grasas recomendadas según objetivo.",
+                    "Orientación en distribución de macronutrientes: Reparto sugerido por tiempos de comida y horarios de entrenamiento. Enfoque práctico: qué priorizar antes y después de entrenar, y cómo adaptar tus comidas.",
+                    "Estrategias y recomendaciones personalizadas: Ideas de alimentos recomendados según objetivo. Tips de organización de comidas, snacks deportivos, hidratación y suplementación básica (cuando aplique).",
+                    "Plan de acción inicial: Guía resumida con indicaciones concretas que puedes aplicar desde el primer día."
+                ],
+                paraQuien: "Personas activas que buscan mejorar su rendimiento, composición corporal y recuperación con una nutrición adecuada. Deportistas amateur o de rendimiento que necesitan estructurar su alimentación alrededor del entrenamiento. Quienes quieren aprender a organizar su dieta de forma estratégica, sin dietas extremas o improvisadas.",
+            },
+            4: {
+                nombre: "CienciaFit — Pack Premium",
+                descripcion: "El programa de seguimiento personalizado de CienciaFit Evolution está diseñado para aquellos que buscan un acompañamiento cercano y constante para asegurar que sus esfuerzos en entrenamiento y nutrición se traduzcan en resultados duraderos. Este servicio es para personas que desean tener un plan flexible, pero con ajustes periódicos basados en el progreso real.",
+                detalles: [
+                    "Entrevista inicial profunda: Análisis de tus objetivos a largo plazo. Revisión de tu historia de entrenamiento y hábitos alimenticios. Ajuste de expectativas realistas y alcanzables.",
+                    "Evaluación inicial detallada: Mediciones de bioimpedancia (porcentaje de grasa, masa muscular, metabolismo basal, etc.). Análisis físico general para determinar el punto de partida.",
+                    "Planificación de objetivos a corto, mediano y largo plazo: Establecimiento de metas específicas y medibles (ej. reducción de grasa en X semanas, aumento de masa muscular, mejora del rendimiento en deportes, etc.). Definición de estrategias nutricionales y de entrenamiento adaptadas a esos objetivos.",
+                    "Ajustes al plan de entrenamiento: Diseño de rutinas de entrenamiento que se ajustan a tu evolución (en fuerza, resistencia, movilidad, etc.). Cambio de ejercicios, series, repeticiones y métodos para maximizar los resultados sin generar estancamiento. Opción de incluir entrenamientos específicos para diferentes fases (hipertrofia, fuerza, resistencia, etc.).",
+                    "Ajustes nutricionales periódicos: Análisis y revisión mensual de tus necesidades energéticas. Ajuste de las recomendaciones nutricionales según los avances o dificultades (por ejemplo, modificaciones en la cantidad de calorías, distribución de macronutrientes, etc.). Sugerencias para optimizar la recuperación, rendimiento y salud digestiva.",
+                    "Reuniones de seguimiento personalizadas: Consultas quincenales o mensuales (por videollamada o presencial, según la ubicación). Revisión de tus progresos a nivel físico, rendimiento y adherencia al plan. Aclaración de dudas y cambios en los hábitos alimenticios o de entrenamiento.",
+                    "Informe de progreso: Reporte visual con datos sobre tu evolución: cambios en la composición corporal, fuerza, resistencia, movilidad, etc. Gráficas comparativas de las mediciones iniciales con las actuales. Recomendaciones de ajustes a seguir para continuar progresando.",
+                    "Soporte 24/7 para consultas rápidas: Acceso a un canal exclusivo para hacer preguntas rápidas sobre nutrición, entrenamiento o dudas cotidianas. Asesoría en tiempo real por WhatsApp o email."
+                ],
+                paraQuien: "Deportistas: Que quieren llegar al siguiente nivel con un seguimiento completo. Personas que buscan resultados sostenibles: Para quienes desean maximizar su rendimiento físico, mejorar su composición corporal o recuperar su salud. Clientes comprometidos con su evolución: Aquellos que quieren asegurar que sus hábitos se ajustan conforme evolucionan y necesitan cambios periódicos en sus rutinas o dietas.",
+            }
+        };
+
+        // --- Elementos del DOM del sitio principal ---
+        const infoModal = document.getElementById("info-modal");
+        const modalBodyContent = document.getElementById("modal-body-content");
+        const closeInfoModalBtn = document.getElementById("close-info-modal-btn");
+        const modalAgendarServicioBtn = document.getElementById("modal-agendar-servicio-btn");
+        const servicioBtns = document.querySelectorAll(".solicitar-info-btn");
+
+        const hamburgerBtn = document.getElementById("hamburger-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const closeMenuBtn = document.getElementById("close-menu-btn");
+        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        const contactForm = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const subjectError = document.getElementById('subject-error');
+        const messageError = document.getElementById('message-error');
+
+        // --- Elementos del DOM del Calendario de Reservas (ahora un modal) ---
+        const calendarPopupModal = document.getElementById('calendar-popup-modal'); // El nuevo modal principal del calendario
+        const closeCalendarXBtn = document.getElementById('closeCalendarXBtn'); // Botón de cierre 'X' del modal principal del calendario
+
+        const calendarDays = document.getElementById('calendarDays');
+        const currentMonthYear = document.getElementById('currentMonthYear');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const timeSlotsSection = document.getElementById('timeSlotsSection');
+        const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+        const timeSlotsGrid = document.getElementById('timeSlotsGrid');
+        const noTimeSlotsMessage = document.getElementById('noTimeSlotsMessage');
+        const userIdDisplay = document.getElementById('userIdDisplay');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        const bookingModal = document.getElementById('bookingModal'); // Modal de confirmación de reserva (dentro del modal del calendario)
+        const closeBookingFormModalBtn = document.getElementById('closeBookingFormModalBtn'); // Botón de cierre del modal de formulario de reserva
+        const bookingForm = document.getElementById('bookingForm');
+        const serviceSelect = document.getElementById('serviceSelect');
+        const bookingDateInput = document.getElementById('bookingDate');
+        const bookingTimeInput = document.getElementById('bookingTime');
+        const clientNameInput = document.getElementById('clientName');
+        const clientPhoneInput = document.getElementById('clientPhone'); // Nuevo campo de celular
+        const clientEmailInput = document.getElementById('clientEmail'); // Campo de email (opcional)
+        const cancelBookingFormBtn = document.getElementById('cancelBookingFormBtn'); // Botón de cancelar del formulario de reserva
+
+        const successModal = document.getElementById('successModal');
+        const confirmedService = document.getElementById('confirmedService');
+        const confirmedDate = document.getElementById('confirmedDate');
+        const confirmedTime = document.getElementById('confirmedTime');
+        const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+
+        const errorModal = document.getElementById('errorModal');
+        const errorMessageDisplay = document.getElementById('errorMessage');
+        const closeErrorModalBtn = document.getElementById('closeErrorModalBtn');
+
+        // --- Variables de estado del calendario ---
+        let currentDate = new Date(); // Fecha actual para el calendario (cambia al navegar meses)
+        let selectedDate = null; // Fecha seleccionada por el usuario
+        let selectedTimeSlot = null; // Hora seleccionada por el usuario
+        let selectedServiceName = null; // Nombre del servicio seleccionado
+
+        // --- Variables de Firebase ---
+        // Asegúrate de que estas variables globales estén definidas en el entorno de Canvas
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUserId = null;
+        let isAuthReady = false;
+        let bookedSlots = []; // Array para almacenar los horarios reservados
+
+        // Listener de autenticación de Firebase
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUserId = user.uid;
+                console.log("Debug: Usuario autenticado. UID:", currentUserId);
+            } else {
+                // Iniciar sesión anónimamente si no hay token de autenticación inicial
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    try {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUserId = auth.currentUser?.uid;
+                        console.log("Debug: Sesión iniciada con token personalizado. UID:", currentUserId);
+                    } catch (error) {
+                        console.error("Error al iniciar sesión con token personalizado:", error);
+                        await signInAnonymously(auth); // Fallback a anónimo
+                        currentUserId = auth.currentUser?.uid || crypto.randomUUID();
+                        console.log("Debug: Fallback a sesión anónima. UID:", currentUserId);
+                    }
+                } else {
+                    await signInAnonymously(auth);
+                    currentUserId = auth.currentUser?.uid || crypto.randomUUID();
+                    console.log("Debug: Sesión anónima iniciada. UID:", currentUserId);
+                }
+            }
+            userIdDisplay.textContent = `Tu ID de usuario: ${currentUserId}`;
+            isAuthReady = true;
+            // Una vez que la autenticación esté lista, escuchar las reservas y renderizar el calendario
+            listenForBookings();
+            renderCalendar();
+        });
+
+        // --- Funciones del sitio principal ---
+        servicioBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                console.log("Debug: Botón de servicio clicado. data-service:", btn.dataset.service);
+                const servicioId = parseInt(btn.dataset.service);
+                mostrarInformacionServicio(servicioId);
+            });
+        });
+
+        closeInfoModalBtn.addEventListener("click", () => {
+            console.log("Debug: Botón de cerrar modal de info clicado.");
+            infoModal.style.display = "none";
+        });
+
+        window.addEventListener("click", (event) => {
+            if (event.target === infoModal) {
+                console.log("Debug: Clic fuera del modal de info, cerrando.");
+                infoModal.style.display = "none";
+            }
+        });
+
+        // Evento click para el botón "Agendar Servicio" en el modal de información de servicio
+        modalAgendarServicioBtn.addEventListener("click", () => {
+            console.log("Debug: Botón 'Agendar Servicio' en modal de info clicado.");
+            const serviceName = modalAgendarServicioBtn.dataset.serviceName;
+            if (serviceName) {
+                selectedServiceName = serviceName; // Almacenar el nombre del servicio para el calendario
+                console.log("Debug: Servicio seleccionado para agendar:", selectedServiceName);
+            }
+            infoModal.style.display = "none"; // Cerrar el modal de información
+            console.log("Debug: infoModal display after closing:", infoModal.style.display);
+
+            calendarPopupModal.classList.remove('hidden'); // Mostrar el modal del calendario
+            console.log("Debug: calendarPopupModal hidden class after showing:", calendarPopupModal.classList.contains('hidden'));
+            renderCalendar(); // Asegurarse de que el calendario se renderice/refresque
+        });
+
+        function mostrarInformacionServicio(id) {
+            console.log("Debug: Entrando a mostrarInformacionServicio para ID:", id);
+            const servicio = servicioInfo[id];
+            if (servicio) {
+                let html = `<h2>${servicio.nombre}</h2>
+                            <p>${servicio.descripcion}</p>
+                            <h3>Detalles:</h3>
+                            <ul>`;
+                servicio.detalles.forEach(detalle => {
+                    html += `<li>${detalle}</li>`;
+                });
+                html += `</ul>`;
+                html += `<p><strong>¿Para quién es?</strong> ${servicio.paraQuien}</p>`;
+                if (servicio.Modalidad) {
+                    html += `<p><strong>Modalidad:</strong> ${servicio.Modalidad}</p>`;
+                }
+                modalBodyContent.innerHTML = html;
+                modalAgendarServicioBtn.dataset.serviceName = servicio.nombre;
+
+                // Asegurarse de que el modal se muestre
+                infoModal.style.display = "block";
+                console.log("Debug: infoModal.style.display establecido a:", infoModal.style.display);
+                console.log("Debug: infoModal computed style display:", getComputedStyle(infoModal).display);
+            } else {
+                console.error("Error: Servicio no encontrado para ID:", id);
+                modalBodyContent.innerHTML = "<p>No se encontró información del servicio.</p>";
+                infoModal.style.display = "block";
+                console.log("Debug: infoModal.style.display establecido a (error):", infoModal.style.display);
+                console.log("Debug: infoModal computed style display (error):", getComputedStyle(infoModal).display);
+            }
+        }
+
+        // Código del menú hamburguesa (sin cambios)
+        hamburgerBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        closeMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        });
+        navLinks.forEach(link => {
+            link.addEventListener("click", function() {
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(event.target) && event.target !== hamburgerBtn) {
+                mobileMenu.classList.toggle("hidden");
+            }
+        });
+
+        // Código para el formulario de contacto (original, sin cambios en esta sección)
+        function validateName() {
+            if (nameInput.value.trim() === '') {
+                nameError.textContent = 'Por favor, ingresa tu nombre.';
+                return false;
+            }
+            nameError.textContent = '';
+            return true;
+        }
+
+        function validateEmail() {
+            const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+            if (emailInput.value.trim() === '') {
+                emailError.textContent = 'Por favor, ingresa tu correo electrónico.';
+                return false;
+            } else if (!emailRegex.test(emailInput.value.trim())) {
+                emailError.textContent = 'Por favor, ingresa un correo electrónico válido.';
+                return false;
+            }
+            emailError.textContent = '';
+            return true;
+        }
+
+        function validateSubject() {
+            if (subjectInput.value.trim() === '') {
+                subjectError.textContent = 'Por favor, ingresa el asunto del mensaje.';
+                return false;
+            }
+            subjectError.textContent = '';
+            return true;
+        }
+
+        function validateMessage() {
+            if (messageInput.value.trim() === '') {
+                messageError.textContent = 'Por favor, ingresa tu mensaje.';
+                return false;
+            }
+            messageError.textContent = '';
+            return true;
+        }
+
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        subjectInput.addEventListener('input', validateSubject);
+        messageInput.addEventListener('input', validateMessage);
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (validateName() && validateEmail() && validateSubject() && validateMessage()) {
+                console.log('Formulario de contacto enviado correctamente. ¡Gracias!');
+                contactForm.reset();
+            }
+        });
+
+        // --- Funciones del Calendario de Reservas ---
+
+        // Función para escuchar las reservas en tiempo real desde Firestore
+        function listenForBookings() {
+            if (!isAuthReady) {
+                console.log("Debug: Autenticación no lista, no se puede escuchar reservas.");
+                return;
+            }
+
+            const bookingsCollectionRef = collection(db, `artifacts/${appId}/public/data/bookings`);
+            onSnapshot(bookingsCollectionRef, (snapshot) => {
+                bookedSlots = [];
+                snapshot.forEach(doc => {
+                    bookedSlots.push(doc.data());
+                });
+                console.log("Debug: Horarios reservados actualizados:", bookedSlots);
+                // Volver a renderizar el calendario y los horarios para reflejar los cambios
+                renderCalendar();
+                if (selectedDate) {
+                    displayTimeSlots(selectedDate);
+                }
+            }, (error) => {
+                console.error("Error al obtener reservas en tiempo real:", error);
+                showErrorModal("Hubo un error al cargar los horarios disponibles. Por favor, recarga la página.");
+            });
+        }
+
+        // Función para renderizar el calendario
+        function renderCalendar() {
+            calendarDays.innerHTML = ''; // Limpiar días anteriores
+            timeSlotsSection.classList.add('hidden'); // Ocultar sección de horarios
+            selectedDate = null; // Limpiar la fecha seleccionada al cambiar de mes
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            // Actualizar el título del mes y año
+            currentMonthYear.textContent = new Date(year, month).toLocaleString('es-ES', {
+                month: 'long',
+                year: 'numeric'
+            }).replace(/\b\w/g, char => char.toUpperCase()); // Capitalizar primera letra del mes
+
+            // Obtener el primer día del mes (0=Dom, 1=Lun, ..., 6=Sáb)
+            const firstDayOfMonth = new Date(year, month, 1).getDay();
+            // Ajustar el offset para que la semana comience en Lunes (0 = Lunes, 1 = Martes, etc.)
+            let startDayOffset = (firstDayOfMonth === 0) ? 6 : firstDayOfMonth - 1;
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Rellenar días vacíos al inicio del mes para que la semana comience en Lunes
+            for (let i = 0; i < startDayOffset; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('day-cell', 'disabled');
+                calendarDays.appendChild(emptyDiv);
+            }
+
+            // Rellenar los días del mes
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.classList.add('day-cell', 'bg-gray-800', 'rounded-lg');
+                dayCell.textContent = day;
+
+                const fullDate = new Date(year, month, day);
+                fullDate.setHours(0, 0, 0, 0); // Normalizar a medianoche para comparación
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const dayOfWeek = fullDate.getDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
+
+                // Deshabilitar días pasados o fines de semana (Sábado y Domingo)
+                if (fullDate < today || dayOfWeek === 0 || dayOfWeek === 6) {
+                    dayCell.classList.add('disabled');
+                    dayCell.classList.remove('hover:bg-gray-700', 'cursor-pointer');
+                } else {
+                    dayCell.classList.add('hover:bg-gray-700', 'cursor-pointer');
+                    dayCell.dataset.date = fullDate.toISOString(); // Guardar la fecha completa
+                    dayCell.addEventListener('click', () => selectDate(dayCell, fullDate));
+                }
+
+                // Marcar el día actual
+                if (fullDate.getTime() === today.getTime()) {
+                    dayCell.classList.add('current-day');
+                }
+
+                // Marcar el día seleccionado si coincide y no está deshabilitado
+                if (selectedDate && fullDate.getTime() === selectedDate.getTime() && !dayCell.classList.contains('disabled')) {
+                    dayCell.classList.add('selected');
+                }
+
+                calendarDays.appendChild(dayCell);
+            }
+
+            // Después de renderizar el calendario, si una fecha estaba previamente seleccionada y sigue siendo válida, re-mostrar horarios.
+            if (selectedDate && selectedDate.getMonth() === month && selectedDate.getFullYear() === year) {
+                const selectedDayCell = calendarDays.querySelector(`[data-date="${selectedDate.toISOString()}"]`);
+                if (selectedDayCell && !selectedDayCell.classList.contains('disabled')) {
+                    displayTimeSlots(selectedDate);
+                } else {
+                    // Si la fecha previamente seleccionada está deshabilitada (ej. era un fin de semana), limpiarla y ocultar horarios
+                    selectedDate = null;
+                    timeSlotsSection.classList.add('hidden');
+                }
+            }
+        }
+
+        // Función para seleccionar una fecha
+        function selectDate(clickedCell, date) {
+            // Remover la clase 'selected' de todas las celdas
+            document.querySelectorAll('.day-cell').forEach(cell => {
+                cell.classList.remove('selected');
+            });
+
+            // Añadir la clase 'selected' a la celda clicada
+            clickedCell.classList.add('selected');
+            selectedDate = date; // Almacenar la fecha seleccionada
+
+            displayTimeSlots(date); // Mostrar horarios para la fecha seleccionada
+        }
+
+        // Función para generar y mostrar horarios disponibles
+        function displayTimeSlots(date) {
+            timeSlotsGrid.innerHTML = ''; // Limpiar horarios anteriores
+            selectedTimeSlot = null; // Resetear hora seleccionada
+
+            const dayOfWeek = date.getDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
+            const hours = [];
+
+            let isBookableDay = false; // Bandera para indicar si el día es reservable
+
+            // Bloques de 30 minutos: Lunes a Viernes (9:00 a 17:00)
+            if (dayOfWeek >= 1 && dayOfWeek <= 5) { // Lunes a Viernes
+                isBookableDay = true;
+                for (let h = 9; h <= 16; h++) {
+                    hours.push(`${h.toString().padStart(2, '0')}:00`);
+                    hours.push(`${h.toString().padStart(2, '0')}:30`);
+                }
+                hours.push('17:00'); // Añadir 17:00
+            }
+            // --- Código para Sábados y Domingos (deshabilitado temporalmente) ---
+            /*
+            else { // Sábado y Domingo (10:00 a 14:00)
+                isBookableDay = true; // Establecer a true si se habilitan estos días
+                for (let h = 10; h <= 13; h++) {
+                    hours.push(`${h.toString().padStart(2, '0')}:00`);
+                    hours.push(`${h.toString().padStart(2, '0')}:30`);
+                }
+                hours.push('14:00'); // Añadir 14:00
+            }
+            */
+            // ------------------------------------------------------------------
+
+            // Filtrar horarios pasados si la fecha seleccionada es hoy
+            const today = new Date();
+            const isToday = date.getFullYear() === today.getFullYear() &&
+                            date.getMonth() === today.getMonth() &&
+                            date.getDate() === today.getDate();
+
+            const currentHour = today.getHours();
+            const currentMinute = today.getMinutes();
+
+            const availableHours = hours.filter(time => {
+                if (!isToday) return true; // Si no es hoy, todos los horarios son válidos
+                const [hour, minute] = time.split(':').map(Number);
+                if (hour > currentHour) return true;
+                if (hour === currentHour && minute > currentMinute) return true;
+                return false;
+            });
+
+            if (isBookableDay && availableHours.length > 0) { // Solo mostrar slots si es un día reservable y hay horas disponibles
+                noTimeSlotsMessage.classList.add('hidden');
+                availableHours.forEach(time => {
+                    const timeSlotDiv = document.createElement('div');
+                    timeSlotDiv.classList.add('time-slot');
+                    timeSlotDiv.textContent = time;
+                    timeSlotDiv.dataset.time = time;
+
+                    // Verificar si este horario ya está reservado
+                    const isBooked = bookedSlots.some(booking =>
+                        booking.date === date.toISOString().split('T')[0] &&
+                        booking.time === time
+                    );
+
+                    if (isBooked) {
+                        timeSlotDiv.classList.add('booked'); // Clase para horarios reservados
+                        timeSlotDiv.classList.remove('hover:bg-gray-700', 'cursor-pointer'); // Remover efectos de hover y cursor
+                    } else {
+                        timeSlotDiv.addEventListener('click', () => selectTimeSlot(timeSlotDiv, time));
+                    }
+                    timeSlotsGrid.appendChild(timeSlotDiv);
+                });
+            } else {
+                // Si es un fin de semana o no hay horarios disponibles
+                noTimeSlotsMessage.classList.remove('hidden');
+                if (dayOfWeek === 0 || dayOfWeek === 6) { // Si es Sábado o Domingo
+                    noTimeSlotsMessage.textContent = "Los fines de semana no están disponibles para reservas. Por favor, selecciona un día entre semana.";
+                } else {
+                    noTimeSlotsMessage.textContent = "No hay horarios disponibles para la fecha seleccionada.";
+                }
+            }
+
+            selectedDateDisplay.textContent = date.toLocaleDateString('es-ES', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+            timeSlotsSection.classList.remove('hidden');
+        }
+
+        // Función para seleccionar un horario
+        function selectTimeSlot(clickedSlot, time) {
+            // Remover la clase 'selected' de todos los horarios
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+
+            // Añadir la clase 'selected' al horario clicado
+            clickedSlot.classList.add('selected');
+            selectedTimeSlot = time; // Almacenar la hora seleccionada
+
+            // Abrir el modal de confirmación
+            openBookingModal();
+        }
+
+        // Función para abrir el modal de reserva (el formulario dentro del modal del calendario)
+        function openBookingModal() {
+            if (!selectedDate || !selectedTimeSlot) {
+                console.error("Error: Fecha u hora no seleccionada para booking modal.");
+                showErrorModal("Por favor, selecciona una fecha y una hora para agendar.");
+                return;
+            }
+
+            // Rellenar el selector de servicios
+            serviceSelect.innerHTML = '<option value="" disabled selected>Selecciona un servicio</option>';
+            for (const id in servicioInfo) {
+                const option = document.createElement('option');
+                option.value = servicioInfo[id].nombre;
+                option.textContent = servicioInfo[id].nombre;
+                serviceSelect.appendChild(option);
+            }
+
+            // Pre-seleccionar el servicio si se llegó desde el modal de información
+            if (selectedServiceName) {
+                serviceSelect.value = selectedServiceName;
+            }
+
+            // Rellenar campos del modal
+            bookingDateInput.value = selectedDate.toLocaleDateString('es-ES', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            bookingTimeInput.value = selectedTimeSlot;
+
+            bookingModal.classList.remove('hidden');
+        }
+
+        // Event listeners para navegación del calendario
+        prevMonthBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        // Event listeners para los modales del calendario
+        // Cierre del modal principal del calendario con la 'X'
+        closeCalendarXBtn.addEventListener('click', () => {
+            calendarPopupModal.classList.add('hidden');
+            resetCalendarState();
+        });
+
+        // Cierre del modal del formulario de reserva
+        closeBookingFormModalBtn.addEventListener('click', () => {
+            bookingModal.classList.add('hidden');
+            // No resetear el calendario completo, solo el formulario
+        });
+
+        cancelBookingFormBtn.addEventListener('click', () => {
+            bookingModal.classList.add('hidden');
+            // No resetear el calendario completo, solo el formulario
+        });
+
+        closeSuccessModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            calendarPopupModal.classList.add('hidden'); // Cerrar el modal principal del calendario también
+            resetCalendarState();
+        });
+
+        closeErrorModalBtn.addEventListener('click', () => {
+            errorModal.classList.add('hidden');
+        });
+
+        function showErrorModal(message) {
+            errorMessageDisplay.textContent = message;
+            errorModal.classList.remove('hidden');
+        }
+
+        function resetCalendarState() {
+            document.querySelectorAll('.time-slot.selected').forEach(slot => slot.classList.remove('selected'));
+            document.querySelectorAll('.day-cell.selected').forEach(cell => cell.classList.remove('selected'));
+            selectedDate = null;
+            selectedTimeSlot = null;
+            selectedServiceName = null; // Limpiar el servicio seleccionado
+            timeSlotsSection.classList.add('hidden'); // Ocultar horarios
+            bookingForm.reset(); // Resetear el formulario de reserva
+        }
+
+        // Event listener para el envío del formulario de reserva
+        bookingForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevenir el envío del formulario por defecto
+
+            // Validar campos (celular ahora es obligatorio, email opcional)
+            if (!serviceSelect.value || !clientNameInput.value.trim() || !clientPhoneInput.value.trim()) {
+                showErrorModal("Por favor, rellena tu nombre, servicio y número de celular.");
+                return;
+            }
+
+            selectedServiceName = serviceSelect.value;
+
+            try {
+                loadingSpinner.classList.remove('hidden'); // Mostrar spinner de carga
+
+                // Datos de la reserva a guardar en Firestore
+                const bookingData = {
+                    serviceName: selectedServiceName,
+                    date: selectedDate.toISOString().split('T')[0], // FormatoYYYY-MM-DD
+                    time: bookingTimeInput.value,
+                    clientName: clientNameInput.value,
+                    clientPhone: clientPhoneInput.value, // Incluir número de celular
+                    clientEmail: clientEmailInput.value || '', // Email es opcional, guardar vacío si no se proporciona
+                    bookedByUserId: currentUserId, // ID del usuario que realiza la reserva
+                    timestamp: new Date().toISOString() // Marca de tiempo de la reserva
+                };
+
+                // Añadir la reserva a la colección 'bookings' en Firestore
+                const bookingsCollectionRef = collection(db, `artifacts/${appId}/public/data/bookings`);
+                await addDoc(bookingsCollectionRef, bookingData);
+
+                console.log('Reserva guardada en Firestore:', bookingData);
+
+                // Mostrar modal de éxito
+                confirmedService.textContent = selectedServiceName;
+                confirmedDate.textContent = bookingDateInput.value;
+                confirmedTime.textContent = bookingTimeInput.value;
+                bookingModal.classList.add('hidden'); // Ocultar el modal del formulario de reserva
+                successModal.classList.remove('hidden'); // Mostrar el modal de éxito
+
+                // Resetear el formulario y el estado del calendario (se hace al cerrar el modal de éxito)
+            } catch (error) {
+                console.error("Error al guardar la reserva:", error);
+                showErrorModal("Hubo un error al procesar tu reserva. Por favor, inténtalo de nuevo. Detalles: " + error.message);
+            } finally {
+                loadingSpinner.classList.add('hidden'); // Ocultar spinner de carga
+            }
+        });
+
+        // La inicialización del calendario ahora se maneja en onAuthStateChanged
+    }); // Fin de DOMContentLoaded
+</script>
+</body>
+</html>

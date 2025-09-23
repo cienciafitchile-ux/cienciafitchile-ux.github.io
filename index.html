@@ -1402,27 +1402,6 @@ function mostrarInformacionServicio(id) {
 
  
 
-        contactForm.addEventListener('submit', (event) => { 
-
-            event.preventDefault(); 
-
-            if (validateName() && validateEmail() && validateSubject() && validateMessage()) { 
-
-                // Si la validación es exitosa, puedes enviar el formulario (aquí iría el código para enviar el formulario) 
-
-                // Por ejemplo, puedes usar fetch para enviar los datos a un servidor 
-
-                // NOTA: Se ha eliminado el alert() ya que no se deben usar en el entorno de Canvas. 
-
-                // Aquí podrías añadir una lógica para mostrar un mensaje de éxito en la UI. 
-
-                console.log('Formulario enviado correctamente. ¡Gracias!'); 
-
-                contactForm.reset(); // Opcional: Restablece el formulario después de enviarlo 
-
-            } 
-
-        }); 
 
     </script> 
 

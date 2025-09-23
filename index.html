@@ -1,1410 +1,1448 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 
-<html lang="es"> 
+<html lang="es">
 
-<head> 
+<head>
 
-    <meta charset="UTF-8"> 
+    <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CienciaFit</title> 
+    <title>CienciaFit</title>
 
-    <script src="https://cdn.tailwindcss.com"></script> 
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"> 
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
 
-    <style> 
+    <style>
+        body {
 
-        body { 
+            font-family: 'Open Sans', sans-serif;
 
-            font-family: 'Open Sans', sans-serif; 
+        }
 
-        } 
+        h1,
+        h2,
+        h3,
+        h4 {
 
-        h1, h2, h3, h4 { 
+            font-family: 'Poppins', sans-serif;
 
-            font-family: 'Poppins', sans-serif; 
+        }
 
-        } 
+        .logo-icon {
 
-        .logo-icon { 
+            height: 50px;
 
-            height: 50px; 
+            width: auto;
 
-            width: auto; 
+        }
 
-        } 
+        .ciencia {
 
-        .ciencia { 
+            color: white;
 
-            color: white; 
+        }
 
-        } 
+        .fit {
 
-        .fit { 
+            color: #38bdf8;
 
-            color: #38bdf8; 
+        }
 
-        } 
+        .azul-acero {
 
-        .azul-acero { 
+            background-color: #60a5fa;
 
-            background-color: #60a5fa; 
+            border: 2px solid #4e8ccf;
 
-            border: 2px solid #4e8ccf; 
+        }
 
-        } 
+        .azul-acero:hover {
 
-        .azul-acero:hover { 
+            background-color: #4e8ccf;
 
-            background-color: #4e8ccf; 
+            border-color: #3b6da3;
 
-            border-color: #3b6da3; 
+        }
 
-        } 
+        .oro-metalico {
 
-        .oro-metalico { 
+            background-image: linear-gradient(to bottom, #b8860b, #d4a373, #b8860b);
 
-            background-image: linear-gradient(to bottom, #b8860b, #d4a373, #b8860b); 
+            color: white;
 
-            color: white; 
+            border: 2px solid #a0522d;
 
-            border: 2px solid #a0522d; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            transition: all 0.3s ease;
 
-            transition: all 0.3s ease; 
+            background-size: 300% 100%;
 
-            background-size: 300% 100%; 
+            position: relative;
 
-            position: relative; 
+            overflow: hidden;
 
-            overflow: hidden; 
+        }
 
-        } 
+        .oro-metalico:hover {
 
-        .oro-metalico:hover { 
+            background-image: linear-gradient(to bottom, #c09115, #e0b984, #c09115);
 
-            background-image: linear-gradient(to bottom, #c09115, #e0b984, #c09115); 
+            border-color: #8b4513;
 
-            border-color: #8b4513; 
+            transform: scale(1.05);
 
-            transform: scale(1.05); 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); 
+        }
 
-        } 
+        .oro-metalico::before {
 
-        .oro-metalico::before { 
+            content: '';
 
-            content: ''; 
+            position: absolute;
 
-            position: absolute; 
+            top: 0;
 
-            top: 0; 
+            left: 0;
 
-            left: 0; 
+            width: 100%;
 
-            width: 100%; 
+            height: 100%;
 
-            height: 100%; 
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
 
-            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); 
+            animation: brillo-movimiento 3s linear infinite;
 
-            animation: brillo-movimiento 3s linear infinite; 
+            transform: translateX(-100%);
 
-            transform: translateX(-100%); 
+        }
 
-        } 
+        @keyframes brillo-movimiento {
 
-        @keyframes brillo-movimiento { 
+            0% {
 
-            0% { 
+                transform: translateX(-100%);
 
-                transform: translateX(-100%); 
+            }
 
-            } 
+            100% {
 
-            100% { 
+                transform: translateX(100%);
 
-                transform: translateX(100%); 
+            }
 
-            } 
+        }
 
-        } 
+        .premium {
 
-        .premium { 
+            transform: scale(1.05);
 
-            transform: scale(1.05); 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
 
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); 
+            border-width: 3px;
 
-            border-width: 3px; 
+        }
 
-        } 
 
- 
 
-        /* Estilos para la imagen de fondo */ 
+        /* Estilos para la imagen de fondo */
 
-        #inicio { 
+        #inicio {
 
-            background-image: url('Fondo1.png'); 
+            background-image: url('Fondo1.png');
 
-            background-size: cover; 
+            background-size: cover;
 
-            background-position: center; 
+            background-position: center;
 
-            background-repeat: no-repeat; 
+            background-repeat: no-repeat;
 
-            position: relative; 
+            position: relative;
 
-            min-height: 100vh; 
+            min-height: 100vh;
 
-            /* Nuevo estilo para expandir la imagen horizontalmente */ 
+            /* Nuevo estilo para expandir la imagen horizontalmente */
 
-            background-size: 110% auto; 
+            background-size: 110% auto;
 
-        } 
+        }
 
- 
 
-        /* Añadir overlay oscuro para mejor legibilidad si es necesario */ 
 
-        #inicio::before { 
+        /* Añadir overlay oscuro para mejor legibilidad si es necesario */
 
-            content: ''; 
+        #inicio::before {
 
-            position: absolute; 
+            content: '';
 
-            top: 0; 
+            position: absolute;
 
-            left: 0; 
+            top: 0;
 
-            width: 100%; 
+            left: 0;
 
-            height: 100%; 
+            width: 100%;
 
-            background: rgba(17, 24, 39, 0.6); 
+            height: 100%;
 
-            z-index: 0; 
+            background: rgba(17, 24, 39, 0.6);
 
-        } 
+            z-index: 0;
 
- 
+        }
 
-        #inicio .container { 
 
-            position: relative; 
 
-            z-index: 1; 
+        #inicio .container {
 
-        } 
+            position: relative;
 
- 
+            z-index: 1;
 
-        /* Estilos para la ventana modal */ 
+        }
 
-        .modal { 
 
-            display: none; 
 
-            position: fixed; 
+        /* Estilos para la ventana modal */
 
-            z-index: 1000; 
+        .modal {
 
-            left: 0; 
+            display: none;
 
-            top: 0; 
+            position: fixed;
 
-            width: 100%; 
+            z-index: 1000;
 
-            height: 100%; 
+            left: 0;
 
-            overflow: auto; 
+            top: 0;
 
-            background-color: rgba(0,0,0,0.5); 
+            width: 100%;
 
-        } 
+            height: 100%;
 
- 
+            overflow: auto;
 
-        .modal-content { 
+            background-color: rgba(0, 0, 0, 0.5);
 
-            background-color: #1f2937; 
+        }
 
-            color: #f8fafc; 
 
-            margin: 10% auto; 
 
-            padding: 20px; 
+        .modal-content {
 
-            border-radius: 1rem; 
+            background-color: #1f2937;
 
-            border: 1px solid #374151; 
+            color: #f8fafc;
 
-            width: 90%; 
+            margin: 10% auto;
 
-            max-width: 1200px; 
+            padding: 20px;
 
-            min-height: 400px; /* Añade esta línea: altura mínima de 200px */ 
+            border-radius: 1rem;
 
-            max-height: 80vh;  /* Opcional: altura máxima del 80% de la ventana */ 
+            border: 1px solid #374151;
 
-            overflow-y: auto; /* Añade esta línea para permitir el scroll si el contenido se desborda */ 
+            width: 90%;
 
-            position: relative; 
+            max-width: 1200px;
 
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3); 
+            min-height: 400px;
+            /* Añade esta línea: altura mínima de 200px */
 
-        } 
+            max-height: 80vh;
+            /* Opcional: altura máxima del 80% de la ventana */
 
- 
+            overflow-y: auto;
+            /* Añade esta línea para permitir el scroll si el contenido se desborda */
 
-        .modal-header { 
+            position: relative;
 
-            display: flex; 
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
 
-            justify-content: space-between; 
+        }
 
-            align-items: center; 
 
-            margin-bottom: 1rem; 
 
-            padding-bottom: 0.5rem; 
+        .modal-header {
 
-            border-bottom: 1px solid #374151; 
+            display: flex;
 
-        } 
+            justify-content: space-between;
 
- 
+            align-items: center;
 
-        .modal-header h2 { 
+            margin-bottom: 1rem;
 
-            margin: 0; 
+            padding-bottom: 0.5rem;
 
-            font-size: 1.5rem; 
+            border-bottom: 1px solid #374151;
 
-        } 
+        }
 
- 
 
-        .close-button { 
 
-            position: absolute; 
+        .modal-header h2 {
 
-            top: 10px; 
+            margin: 0;
 
-            right: 10px; 
+            font-size: 1.5rem;
 
-            color: #cbd5e0; 
+        }
 
-            font-size: 2rem; 
 
-            font-weight: bold; 
 
-            cursor: pointer; 
+        .close-button {
 
-            transition: color 0.2s ease; 
+            position: absolute;
 
-        } 
+            top: 10px;
 
- 
+            right: 10px;
 
-        .close-button:hover { 
+            color: #cbd5e0;
 
-            color: #f8fafc; 
+            font-size: 2rem;
 
-        } 
+            font-weight: bold;
 
- 
+            cursor: pointer;
 
-        .modal-body { 
+            transition: color 0.2s ease;
 
-            margin-bottom: 1rem; 
+        }
 
-            line-height: 1.75; 
 
-        } 
 
- 
+        .close-button:hover {
 
-        .modal-body ul { 
+            color: #f8fafc;
 
-            list-style: disc; 
+        }
 
-            padding-left: 2rem; 
 
-            margin-bottom: 1rem; 
 
-        } 
+        .modal-body {
 
- 
+            margin-bottom: 1rem;
 
-        .modal-body p { 
+            line-height: 1.75;
 
-            margin-bottom: 1rem; 
+        }
 
-        } 
 
- 
 
-        .modal-footer { 
+        .modal-body ul {
 
-            text-align: right; 
+            list-style: disc;
 
-        } 
+            padding-left: 2rem;
 
- 
+            margin-bottom: 1rem;
 
-        .modal-footer button { 
+        }
 
-            background-color: #60a5fa; 
 
-            color: #f8fafc; 
 
-            padding: 0.75rem 1.5rem; 
+        .modal-body p {
 
-            border-radius: 0.5rem; 
+            margin-bottom: 1rem;
 
-            border: none; 
+        }
 
-            cursor: pointer; 
 
-            transition: background-color 0.3s ease; 
 
-            font-size: 1rem; 
+        .modal-footer {
 
-        } 
+            text-align: right;
 
- 
+        }
 
-        .modal-footer button:hover { 
 
-            background-color: #4e8ccf; 
 
-        } 
+        .modal-footer button {
 
- 
+            background-color: #60a5fa;
 
-        @media (max-width: 768px) { 
+            color: #f8fafc;
 
-            .modal-content { 
+            padding: 0.75rem 1.5rem;
 
-                width: 95%; 
+            border-radius: 0.5rem;
 
-                margin: 5% auto; 
+            border: none;
 
-            } 
+            cursor: pointer;
 
-        } 
+            transition: background-color 0.3s ease;
 
- 
+            font-size: 1rem;
 
-        /* Estilos para el formulario de contacto */ 
+        }
 
-        #contact-form { 
 
-            display: flex; 
 
-            flex-direction: column; 
+        .modal-footer button:hover {
 
-            align-items: center; 
+            background-color: #4e8ccf;
 
-            width: 100%; 
+        }
 
-            max-width: 400px; /* Ajusta el ancho máximo del formulario */ 
 
-            margin: 0 auto; /* Centra el formulario */ 
 
-        } 
+        @media (max-width: 768px) {
 
- 
+            .modal-content {
 
-        #contact-form label { 
+                width: 95%;
 
-            margin-top: 1rem; 
+                margin: 5% auto;
 
-            color: #f8fafc; 
+            }
 
-            font-weight: 600; 
+        }
 
-            width: 100%; 
 
-            text-align: left; 
 
-        } 
+        /* Estilos para el formulario de contacto */
 
- 
+        #contact-form {
 
-        #contact-form input, #contact-form textarea { 
+            display: flex;
 
-            padding: 0.75rem; 
+            flex-direction: column;
 
-            border-radius: 0.5rem; 
+            align-items: center;
 
-            border: 1px solid #374151; 
+            width: 100%;
 
-            background-color: #1f2937; 
+            max-width: 400px;
+            /* Ajusta el ancho máximo del formulario */
 
-            color: #f8fafc; 
+            margin: 0 auto;
+            /* Centra el formulario */
 
-            margin-top: 0.5rem; 
+        }
 
-            width: 100%; 
 
-            transition: border-color 0.3s ease; 
 
-            font-family: 'Open Sans', sans-serif; 
+        #contact-form label {
 
-            font-size: 1rem; 
+            margin-top: 1rem;
 
-        } 
+            color: #f8fafc;
 
- 
+            font-weight: 600;
 
-        #contact-form input:focus, #contact-form textarea:focus { 
+            width: 100%;
 
-            outline: none; 
+            text-align: left;
 
-            border-color: #60a5fa; 
+        }
 
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3); 
 
-        } 
 
- 
+        #contact-form input,
+        #contact-form textarea {
 
-        #contact-form textarea { 
+            padding: 0.75rem;
 
-            resize: vertical; 
+            border-radius: 0.5rem;
 
-            min-height: 120px; 
+            border: 1px solid #374151;
 
-        } 
+            background-color: #1f2937;
 
- 
+            color: #f8fafc;
 
-        #contact-form button { 
+            margin-top: 0.5rem;
 
-            margin-top: 2rem; 
+            width: 100%;
 
-            background-color: #60a5fa; 
+            transition: border-color 0.3s ease;
 
-            color: #f8fafc; 
+            font-family: 'Open Sans', sans-serif;
 
-            padding: 0.75rem 1.5rem; 
+            font-size: 1rem;
 
-            border-radius: 0.5rem; 
+        }
 
-            border: none; 
 
-            cursor: pointer; 
 
-            transition: background-color 0.3s ease; 
+        #contact-form input:focus,
+        #contact-form textarea:focus {
 
-            font-size: 1rem; 
+            outline: none;
 
-            width: 100%; 
+            border-color: #60a5fa;
 
-        } 
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
 
- 
+        }
 
-        #contact-form button:hover { 
 
-            background-color: #4e8ccf; 
 
-        } 
+        #contact-form textarea {
 
- 
+            resize: vertical;
 
-        #contact-form .error-message { 
+            min-height: 120px;
 
-            color: #dc2626; 
+        }
 
-            font-size: 0.875rem; 
 
-            margin-top: 0.5rem; 
 
-            text-align: left; 
+        #contact-form button {
 
-            width: 100%; 
+            margin-top: 2rem;
 
-        } 
+            background-color: #60a5fa;
 
- 
+            color: #f8fafc;
 
-        /* Estilos para el contenedor del formulario */ 
+            padding: 0.75rem 1.5rem;
 
-        .form-container { 
+            border-radius: 0.5rem;
 
-            display: flex; 
+            border: none;
 
-            flex-direction: column; 
+            cursor: pointer;
 
-            align-items: center; 
+            transition: background-color 0.3s ease;
 
-            width: 100%; 
+            font-size: 1rem;
 
-        } 
+            width: 100%;
 
- 
+        }
 
-    </style> 
 
-</head> 
 
-<body class="bg-gray-900 text-white"> 
+        #contact-form button:hover {
 
-    <header class="bg-gray-900 sticky top-0 z-50 shadow-md rounded-md"> 
+            background-color: #4e8ccf;
 
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center"> 
+        }
 
-            <div class="logo flex items-center"> 
 
-                <img src="Logo.png" alt="Logo CienciaFit" class="logo-icon mr-2" /> 
 
-                <h1 class="text-2xl font-bold"><span class="ciencia">Ciencia</span><span class="fit">Fit</span></h1> 
+        #contact-form .error-message {
 
-            </div> 
+            color: #dc2626;
 
-            <nav class="hidden md:block"> 
+            font-size: 0.875rem;
 
-                <ul class="flex space-x-6"> 
+            margin-top: 0.5rem;
 
-                    <li><a href="#inicio" class="hover:text-blue-300 transition duration-300 text-white no-underline">Inicio</a></li> 
+            text-align: left;
 
-                    <li><a href="#servicios" class="hover:text-blue-300 transition duration-300 text-white no-underline">Servicios</a></li> 
+            width: 100%;
 
-                    <li><a href="#sobre-mi" class="hover:text-blue-300 transition duration-300 text-white no-underline">Sobre mí</a></li> 
+        }
 
-                    <li><a href="#contacto" class="hover:text-blue-300 transition duration-300 text-white no-underline">Contacto</a></li> 
 
-                </ul> 
 
-            </nav> 
+        /* Estilos para el contenedor del formulario */
 
-            <div class="md:hidden"> 
+        .form-container {
 
-                <button id="hamburger-btn" class="text-white focus:outline-none" aria-label="Menú"> 
+            display: flex;
 
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"> 
+            flex-direction: column;
 
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /> 
+            align-items: center;
 
-                    </svg> 
+            width: 100%;
 
-                </button> 
+        }
+    </style>
 
-                <div id="mobile-menu" class="hidden fixed top-0 left-0 w-full h-full bg-gray-900/90 z-50 flex flex-col items-center justify-center"> 
+</head>
 
-                    <button id="close-menu-btn" class="absolute top-6 right-6 text-white focus:outline-none" aria-label="Cerrar menú"> 
+<body class="bg-gray-900 text-white">
 
-                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"> 
+    <header class="bg-gray-900 sticky top-0 z-50 shadow-md rounded-md">
 
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /> 
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
 
-                        </svg> 
+            <div class="logo flex items-center">
 
-                    </button> 
+                <img src="Logo.png" alt="Logo CienciaFit" class="logo-icon mr-2" />
 
-                    <nav class="flex flex-col items-center space-y-8"> 
+                <h1 class="text-2xl font-bold"><span class="ciencia">Ciencia</span><span class="fit">Fit</span></h1>
 
-                        <a href="#inicio" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Inicio</a> 
+            </div>
 
-                        <a href="#servicios" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Servicios</a> 
+            <nav class="hidden md:block">
 
-                        <a href="#sobre-mi" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Sobre mí</a> 
+                <ul class="flex space-x-6">
 
-                        <a href="#contacto" class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Contacto</a> 
+                    <li><a href="#inicio"
+                            class="hover:text-blue-300 transition duration-300 text-white no-underline">Inicio</a></li>
 
-                    </nav> 
+                    <li><a href="#servicios"
+                            class="hover:text-blue-300 transition duration-300 text-white no-underline">Servicios</a>
+                    </li>
 
-                </div> 
+                    <li><a href="#sobre-mi"
+                            class="hover:text-blue-300 transition duration-300 text-white no-underline">Sobre mí</a>
+                    </li>
 
-            </div> 
+                    <li><a href="#contacto"
+                            class="hover:text-blue-300 transition duration-300 text-white no-underline">Contacto</a>
+                    </li>
 
-        </div> 
+                </ul>
 
-    </header> 
+            </nav>
 
- 
+            <div class="md:hidden">
 
-    <section id="inicio" class="py-20 px-4 flex flex-col items-center justify-center rounded-md"> 
+                <button id="hamburger-btn" class="text-white focus:outline-none" aria-label="Menú">
 
-        <div class="container mx-auto text-center"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
 
-            <h1 class="text-5xl font-bold text-white mb-4"><span class="ciencia">Ciencia</span><span class="fit">Fit</span></h1> 
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
 
-            <p class="text-gray-300 text-xl mb-8">Entrenamiento basado en ciencia, resultados reales.</p> 
+                    </svg>
 
-            <button onclick="window.location.href='#contacto'" class="azul-acero text-white font-semibold py-3 px-6 rounded-full transition duration-300"> 
+                </button>
 
-                Reserva una sesión 
+                <div id="mobile-menu"
+                    class="hidden fixed top-0 left-0 w-full h-full bg-gray-900/90 z-50 flex flex-col items-center justify-center">
 
-            </button> 
+                    <button id="close-menu-btn" class="absolute top-6 right-6 text-white focus:outline-none"
+                        aria-label="Cerrar menú">
 
-        </div> 
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
 
- 
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
 
-    </section> 
+                        </svg>
 
- 
+                    </button>
 
-    <section id="servicios" class="bg-gray-900 py-16 px-4"> 
+                    <nav class="flex flex-col items-center space-y-8">
 
-        <div class="container mx-auto text-center"> 
+                        <a href="#inicio"
+                            class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Inicio</a>
 
-            <h2 class="text-4xl font-semibold text-white mb-12">Nuestros Servicios</h2> 
+                        <a href="#servicios"
+                            class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Servicios</a>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> 
+                        <a href="#sobre-mi"
+                            class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Sobre
+                            mí</a>
 
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10"> 
+                        <a href="#contacto"
+                            class="text-2xl text-white hover:text-blue-300 transition duration-300 no-underline">Contacto</a>
 
-                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center"> 
+                    </nav>
 
-                        <img src="Icono1.png" alt="Icono Servicio 1" class="mr-2 h-8 w-8" /> 
+                </div>
 
-                        <span class="pl-2">CienciaFit - Evaluación física</span> 
+            </div>
 
-                    </h3> 
+        </div>
 
-                    <p class="text-gray-300 mb-4">Evaluación completa de tu composición corporal con bioimpedancia, análisis científico de resultados y recomendaciones iniciales.</p> 
+    </header>
 
-                    <button 
 
-                        data-service="1" 
 
-                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn"> 
+    <section id="inicio" class="py-20 px-4 flex flex-col items-center justify-center rounded-md">
 
-                        Información 
+        <div class="container mx-auto text-center">
 
-                    </button> 
+            <h1 class="text-5xl font-bold text-white mb-4"><span class="ciencia">Ciencia</span><span
+                    class="fit">Fit</span></h1>
 
-                </div> 
+            <p class="text-gray-300 text-xl mb-8">Entrenamiento basado en ciencia, resultados reales.</p>
 
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10"> 
+            <button onclick="window.location.href='#contacto'"
+                class="azul-acero text-white font-semibold py-3 px-6 rounded-full transition duration-300">
 
-                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center"> 
+                Reserva una sesión
 
-                         <img src="Icono2.png" alt="Icono Servicio 2" class="mr-2 h-8 w-8" /> 
+            </button>
 
-                         <span class="pl-2">CienciaFit - Rutina a tu medida</span> 
+        </div>
 
-                    </h3> 
 
-                    <p class="text-gray-300 mb-4">Diseño de una rutina de entrenamiento a medida según tus objetivos (hipertrofia, rendimiento, salud o recomposición corporal) con respaldo científico.</p> 
 
-                     <button 
+    </section>
 
-                        data-service="2" 
 
-                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn"> 
 
-                        Información 
+    <section id="servicios" class="bg-gray-900 py-16 px-4">
 
-                    </button> 
+        <div class="container mx-auto text-center">
 
-                </div> 
+            <h2 class="text-4xl font-semibold text-white mb-12">Nuestros Servicios</h2>
 
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10"> 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center"> 
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
 
-                        <img src="Icono3.png" alt="Icono Servicio 3" class="mr-2 h-8 w-8" /> 
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
 
-                        <span class="pl-2">CienciaFit - Orientación nutricional</span> 
+                        <img src="Icono1.png" alt="Icono Servicio 1" class="mr-2 h-8 w-8" />
 
-                    </h3> 
+                        <span class="pl-2">CienciaFit - Evaluación física</span>
 
-                    <p class="text-gray-300 mb-4">Mediciones, orientación nutricional deportiva basada en datos, con recomendaciones personalizadas y estrategias alimenticias para tu entrenamiento.</p> 
+                    </h3>
 
-                    <button 
+                    <p class="text-gray-300 mb-4">Evaluación completa de tu composición corporal con bioimpedancia,
+                        análisis científico de resultados y recomendaciones iniciales.</p>
 
-                        data-service="3" 
+                    <button data-service="1"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
 
-                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn"> 
+                        Información
 
-                        Información 
+                    </button>
 
-                    </button> 
+                </div>
 
-                </div> 
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
 
-            </div> 
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
 
-            <div class="mt-8 bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10 premium"> 
+                        <img src="Icono2.png" alt="Icono Servicio 2" class="mr-2 h-8 w-8" />
 
-            <div class="mt-8 bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10 premium"> 
+                        <span class="pl-2">CienciaFit - Rutina a tu medida</span>
 
-                 <h3 class="text-2xl font-semibold text-white mb-4 flex items-center"> 
+                    </h3>
 
-                        <img src="Icono4.png" alt="Icono Servicio Premium" class="mr-2 h-8 w-8" /> 
+                    <p class="text-gray-300 mb-4">Diseño de una rutina de entrenamiento a medida según tus objetivos
+                        (hipertrofia, rendimiento, salud o recomposición corporal) con respaldo científico.</p>
 
-                        <span class="pl-2">CienciaFit — Pack Premium</span> 
+                    <button data-service="2"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
 
-                    </h3> 
+                        Información
 
-                    <p class="text-gray-300 mb-4">Programa premium con mediciones periódicas, análisis de progresos, elaboración de rutina y asesoría nutricional. Incluye informes, gráficas y soporte exclusivo.</p> 
+                    </button>
 
-                    <button 
+                </div>
 
-                        data-service="4" 
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10">
 
-                        class="oro-metalico text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn"> 
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
 
-                        Información 
+                        <img src="Icono3.png" alt="Icono Servicio 3" class="mr-2 h-8 w-8" />
 
-                    </button> 
+                        <span class="pl-2">CienciaFit - Orientación nutricional</span>
 
-            </div> 
+                    </h3>
 
-        </div> 
+                    <p class="text-gray-300 mb-4">Mediciones, orientación nutricional deportiva basada en datos, con
+                        recomendaciones personalizadas y estrategias alimenticias para tu entrenamiento.</p>
 
- 
+                    <button data-service="3"
+                        class="azul-acero text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
 
-    </section> 
+                        Información
 
- 
+                    </button>
 
- 
+                </div>
 
-    <section id="sobre-mi" class="bg-gray-900 py-16 px-4"> 
+            </div>
 
-        <div class="container mx-auto"> 
+            <div class="mt-8 bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10 premium">
 
-            <h2 class="text-4xl font-semibold text-white mb-8 text-center">Sobre mí</h2> 
+                <div class="mt-8 bg-white/5 backdrop-blur-md rounded-2xl shadow-md p-6 border border-white/10 premium">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start"> 
+                    <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
 
-                <div class="rounded-xl overflow-hidden shadow-lg border border-white/10"> 
+                        <img src="Icono4.png" alt="Icono Servicio Premium" class="mr-2 h-8 w-8" />
 
-                    <img src="Foto1.jpg" alt="Entrenador CienciaFit" class="w-full" /> 
+                        <span class="pl-2">CienciaFit — Pack Premium</span>
 
-                </div> 
+                    </h3>
 
-                <div> 
+                    <p class="text-gray-300 mb-4">Programa premium con mediciones periódicas, análisis de progresos,
+                        elaboración de rutina y asesoría nutricional. Incluye informes, gráficas y soporte exclusivo.
+                    </p>
 
-                    <h3 class="text-2xl font-semibold text-blue-300 mb-2"> 
+                    <button data-service="4"
+                        class="oro-metalico text-white font-semibold py-2 px-4 rounded-full transition duration-300 solicitar-info-btn">
 
-                        <span class="font-bold">Scientific Coach®</span> 
+                        Información
 
-                    </h3> 
+                    </button>
 
-                    <p class="text-gray-300 text-lg mb-6"> 
+                </div>
 
-                        Mi enfoque está basado en evidencia sólida. Aplico principios científicos rigurosos al entrenamiento, la nutrición y el análisis corporal avanzado para transformar datos precisos en decisiones estratégicas y planes de acción efectivos. 
+            </div>
 
-                    </p> 
 
- 
 
-                    <div class="bg-white/5 backdrop-blur-md rounded-lg shadow-md p-6 border border-white/10 mb-6"> 
+    </section>
 
-                        <h4 class="text-xl font-semibold text-white mb-3">🎓 Formación académica</h4> 
 
-                        <ul class="list-disc list-inside text-gray-300"> 
 
-                            <li class="mb-1">Grado Superior en Preparación Física</li> 
 
-                            <li class="mb-1">Titulado en ciencias de la tierra / Geólogo</li> 
 
-                            <li>Certificación en Nutrición Deportiva</li> 
+    <section id="sobre-mi" class="bg-gray-900 py-16 px-4">
 
-                        </ul> 
+        <div class="container mx-auto">
 
-                    </div> 
+            <h2 class="text-4xl font-semibold text-white mb-8 text-center">Sobre mí</h2>
 
- 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
 
-                    <p class="text-gray-300 text-sm mt-6 italic"> 
+                <div class="rounded-xl overflow-hidden shadow-lg border border-white/10">
 
-                        Mi formación científica no cambió, solo el enfoque: antes estudiaba el planeta tierra, ahora te estudio a ti. 
+                    <img src="Foto1.jpg" alt="Entrenador CienciaFit" class="w-full" />
 
-                    </p> 
+                </div>
 
-                </div> 
+                <div>
 
-            </div> 
+                    <h3 class="text-2xl font-semibold text-blue-300 mb-2">
 
-        </div> 
+                        <span class="font-bold">Scientific Coach®</span>
 
-    </section> 
+                    </h3>
 
- 
+                    <p class="text-gray-300 text-lg mb-6">
 
-    <section id="contacto" class="bg-gray-900 py-16 px-4"> 
+                        Mi enfoque está basado en evidencia sólida. Aplico principios científicos rigurosos al
+                        entrenamiento, la nutrición y el análisis corporal avanzado para transformar datos precisos en
+                        decisiones estratégicas y planes de acción efectivos.
 
-    <div class="container mx-auto"> 
+                    </p>
 
-        <h2 class="text-4xl font-semibold text-white mb-8 text-center">Ubicación y Contacto</h2> 
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start"> 
 
-            <div class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 text-gray-300 text-lg border border-gray-700"> 
+                    <div class="bg-white/5 backdrop-blur-md rounded-lg shadow-md p-6 border border-white/10 mb-6">
 
-    <h3 class="text-xl font-semibold text-white mb-4">Información de Contacto</h3> 
+                        <h4 class="text-xl font-semibold text-white mb-3">🎓 Formación académica</h4>
 
-    <p class="mb-2">Email: CienciaFit.chile@gmail.com</p> 
+                        <ul class="list-disc list-inside text-gray-300">
 
-    <p>Teléfono: +569 3244 1368</p> 
+                            <li class="mb-1">Grado Superior en Preparación Física</li>
 
-     
+                            <li class="mb-1">Titulado en ciencias de la tierra / Geólogo</li>
 
-    <h3 class="text-xl font-semibold text-white mt-8 mb-4">Nuestra Ubicación</h3> 
+                            <li>Certificación en Nutrición Deportiva</li>
 
-    <p class="mb-4">General Bustamante 1015, Ñuñoa, Chile</p> 
+                        </ul>
 
-     
+                    </div>
 
-    <div class="mt-6 rounded-2xl overflow-hidden shadow-lg border border-gray-300 w-full h-[350px] bg-gray-800"> 
 
-        <iframe  
 
-            class="w-full h-full border-0" 
+                    <p class="text-gray-300 text-sm mt-6 italic">
 
-            loading="lazy" 
+                        Mi formación científica no cambió, solo el enfoque: antes estudiaba el planeta tierra, ahora te
+                        estudio a ti.
 
-            allowfullscreen 
+                    </p>
 
-            src="https://maps.google.com/maps?q=General+Bustamante+1015,+Ñuñoa,+Chile&z=17&output=embed"> 
+                </div>
 
-        </iframe> 
+            </div>
 
-    </div> 
+        </div>
 
-</div> 
+    </section>
 
- 
 
-            <div class="form-container"> 
 
-                <form id="contact-form" method="POST" action="https://formspree.io/f/mrbyzjwo"> 
+    <section id="contacto" class="bg-gray-900 py-16 px-4">
 
-                    <label for="name">Nombre:</label> 
+        <div class="container mx-auto">
 
-                    <input type="text" id="name" name="name" required> 
+            <h2 class="text-4xl font-semibold text-white mb-8 text-center">Ubicación y Contacto</h2>
 
-                    <div id="name-error" class="error-message"></div> 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
 
-                    <label for="email">Email:</label> 
+                <div class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 text-gray-300 text-lg border border-gray-700">
 
-                    <input type="email" id="email" name="email" required> 
+                    <h3 class="text-xl font-semibold text-white mb-4">Información de Contacto</h3>
 
-                    <div id="email-error" class="error-message"></div> 
+                    <p class="mb-2">Email: CienciaFit.chile@gmail.com</p>
 
-                    <label for="subject">Asunto:</label> 
+                    <p>Teléfono: +569 3244 1368</p>
 
-                    <input type="text" id="subject" name="subject" required> 
 
-                    <div id="subject-error" class="error-message"></div> 
 
-                    <label for="message">Mensaje:</label> 
+                    <h3 class="text-xl font-semibold text-white mt-8 mb-4">Nuestra Ubicación</h3>
 
-                    <textarea id="message" name="message" required></textarea> 
+                    <p class="mb-4">General Bustamante 1015, Ñuñoa, Chile</p>
 
-                    <div id="message-error" class="error-message"></div> 
 
-                    <button type="submit" class="mt-6">Enviar mensaje</button> 
 
-                </form> 
+                    <div
+                        class="mt-6 rounded-2xl overflow-hidden shadow-lg border border-gray-300 w-full h-[350px] bg-gray-800">
 
-            </div> 
+                        <iframe class="w-full h-full border-0" loading="lazy" allowfullscreen
+                            src="https://maps.google.com/maps?q=General+Bustamante+1015,+Ñuñoa,+Chile&z=17&output=embed">
 
-        </div> 
+                        </iframe>
 
-        <div class="flex justify-center space-x-8 mt-8"> 
+                    </div>
 
-    <a href="https://www.instagram.com/cienciafit_chile?igsh=NGxyMnQ0cWNmNmR6" target="_blank" rel="noopener noreferrer" 
+                </div>
 
-   class="hover:opacity-80 transition duration-300"> 
 
-    <img src="icono5-2.png" alt="Instagram" class="social-icon w-10 h-10 rotate-on-hover"> 
 
-</a> 
+                <div class="form-container">
 
- 
+                    <form id="contact-form" method="POST" action="https://formspree.io/f/mwpreyqa">
 
-    <a href="https://www.youtube.com/@cienciafit_chile" target="_blank" rel="noopener noreferrer" 
+                        <label for="name">Nombre:</label>
 
-       class="hover:opacity-80 transition duration-300"> 
+                        <input type="text" id="name" name="name" required>
 
-        <img src="icono6.png" alt="YouTube" 
+                        <div id="name-error" class="error-message"></div>
 
-             class="social-icon w-12 h-12"> 
+                        <label for="email">Email:</label>
 
-    </a> 
+                        <input type="email" id="email" name="email" required>
 
- 
+                        <div id="email-error" class="error-message"></div>
 
-<a href="https://www.tiktok.com/@cienciafit_chile?_t=ZM-8zy7tJPmhpM&_r=1" target="_blank" rel="noopener noreferrer" 
+                        <label for="subject">Asunto:</label>
 
-   class="inline-flex items-center justify-center bg-white rounded-full shadow-md w-11 h-11"> 
+                        <input type="text" id="subject" name="subject" required>
 
-    <img src="icono7-2.png" alt="TikTok" class="w-10 h-10"> 
+                        <div id="subject-error" class="error-message"></div>
 
-</a> 
+                        <label for="message">Mensaje:</label>
 
- 
+                        <textarea id="message" name="message" required></textarea>
 
-<a href="https://www.tublog.com" target="_blank" rel="noopener noreferrer" 
+                        <div id="message-error" class="error-message"></div>
 
-       class="hover:opacity-80 transition duration-300"> 
+                        <button type="submit" class="mt-6">Enviar mensaje</button>
 
-        <img src="icono-blog2.png" alt="Blog" class="social-icon w-12 h-12"> 
+                    </form>
 
-    </a> 
+                </div>
 
-</div> 
+            </div>
 
-</div> 
+            <div class="flex justify-center space-x-8 mt-8">
 
-    </div> 
+                <a href="https://www.instagram.com/cienciafit_chile?igsh=NGxyMnQ0cWNmNmR6" target="_blank"
+                    rel="noopener noreferrer" class="hover:opacity-80 transition duration-300">
 
-</section> 
+                    <img src="icono5-2.png" alt="Instagram" class="social-icon w-10 h-10 rotate-on-hover">
 
- 
+                </a>
 
-    <div id="info-modal" class="modal"> 
 
-        <div class="modal-content"> 
 
-            <div class="modal-header"> 
+                <a href="https://www.youtube.com/@cienciafit_chile" target="_blank" rel="noopener noreferrer"
+                    class="hover:opacity-80 transition duration-300">
 
-                <h2>Información del Servicio</h2> 
+                    <img src="icono6.png" alt="YouTube" class="social-icon w-12 h-12">
 
-                <span class="close-button" id="close-modal-btn">×</span> 
+                </a>
 
-            </div> 
 
-            <div class="modal-body" id="modal-body-content"> 
 
-                </div> 
+                <a href="https://www.tiktok.com/@cienciafit_chile?_t=ZM-8zy7tJPmhpM&_r=1" target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center bg-white rounded-full shadow-md w-11 h-11">
 
-            <div class="modal-footer"> 
+                    <img src="icono7-2.png" alt="TikTok" class="w-10 h-10">
 
-                <button id="modal-contact-button" data-service-name="">Agendar Servicio</button> 
+                </a>
 
-            </div> 
 
-        </div> 
 
-    </div> 
+                <a href="https://www.tublog.com" target="_blank" rel="noopener noreferrer"
+                    class="hover:opacity-80 transition duration-300">
 
- 
+                    <img src="icono-blog2.png" alt="Blog" class="social-icon w-12 h-12">
 
-<script> 
+                </a>
 
-const servicioInfo = { 
+            </div>
 
-    1: { 
+        </div>
 
-        nombre: "CienciaFit - Evaluación física", 
+        </div>
 
-        descripcion: "Este servicio es la puerta de entrada a tu transformación. A través de una medición profesional con bioimpedancia y un análisis detallado de tus resultados, te ayudaremos a entender cómo está compuesto realmente tu cuerpo, más allá del peso en la balanza.", 
+    </section>
 
-        detalles: [ 
 
-            "Medición corporal completa con balanza de bioimpedancia: Porcentaje de grasa corporal, Porcentaje de masa muscular, Porcentaje de agua corporal, Metabolismo basal, Edad metabólica, Peso ideal estimado, Masa ósea, etc.", 
 
-            "Interpretación científica de los resultados: Análisis de los datos obtenidos. Explicación de qué significa cada valor para tu salud, rendimiento y objetivos. Comparación con rangos óptimos basados en evidencia científica.", 
+    <div id="info-modal" class="modal">
 
-            "Informe digital CienciaFit: Documento visual y sencillo que resume tus resultados. Recomendaciones iniciales para mejorar tu composición corporal y rendimiento. Conceptos básicos explicados de forma clara para que entiendas lo que ocurre en tu cuerpo.", 
+        <div class="modal-content">
 
-            "Plan de acción sugerido: Sugerencias de próximos pasos: tipo de entrenamiento ideal, hábitos de alimentación, hidratación y sueño, según tus resultados (IPORTANTE: no incluye planificacion de ejercicios ni planificacion nutricional)." 
+            <div class="modal-header">
 
-        ], 
+                <h2>Información del Servicio</h2>
 
-        paraQuien: "Personas que quieren conocer su estado real antes de empezar a entrenar o cambiar hábitos. Deportistas que buscan controlar su evolución con datos reales. Cualquiera que desee un diagnóstico preciso y comprensible de su composición corporal.", 
+                <span class="close-button" id="close-modal-btn">×</span>
 
-        Modalidad: "Presencial (puede ser online en caso de que poseas datos de bioimpedancia que quieras analizar)" 
+            </div>
 
-    }, 
+            <div class="modal-body" id="modal-body-content">
 
-    2: { 
+            </div>
 
-        nombre: "CienciaFit – Rutina a tu medida", 
+            <div class="modal-footer">
 
-        descripcion: "Este servicio es un laboratorio de entrenamiento adaptado a tu cuerpo, objetivos y estilo de vida.", 
+                <button id="modal-contact-button" data-service-name="">Agendar Servicio</button>
 
-        detalles: [ 
+            </div>
 
-            "Entrevista inicial: Objetivos personales, Nivel actual de condición física, Tiempo disponible, historial deportivo y limitaciones físicas, Gustos, preferencias y contexto.", 
+        </div>
 
-            "Diseño de plan de entrenamiento 100% personalizado: Rutina estructurada con ejercicios adaptados a tu nivel y recursos. Indicaciones de series, repeticiones, tiempos de descanso y progresión. Distribución semanal optimizada.", 
+    </div>
 
-            "Justificación científica de tu programa: Explicación clara y profesional de por qué se usan ciertos métodos, rangos de repeticiones, progresiones o combinaciones de ejercicios. Relación directa entre lo que haces y los resultados que buscas.", 
 
-            "Material complementario: Fichas o videos explicativos de los ejercicios (según disponibilidad). Consejos de técnica, respiración y control de cargas. Estrategias de recuperación y movilidad.", 
 
-            "Revisión mensual: Esto incluye mediciones de bioimpedancia (solo en modalidad presencial) y circunferencia muscular con la intencion de cuantificar el progreso." 
+    <script>
 
-        ], 
+        const servicioInfo = {
 
-        paraQuien: "Personas que buscan un plan estructurado y seguro para empezar a entrenar o mejorar su rendimiento. Deportistas que desean optimizar su programa con respaldo científico. Quienes se han estancado o lesionado por rutinas genéricas o mal diseñadas.", 
+            1: {
 
-    }, 
+                nombre: "CienciaFit - Evaluación física",
 
-    3: { 
+                descripcion: "Este servicio es la puerta de entrada a tu transformación. A través de una medición profesional con bioimpedancia y un análisis detallado de tus resultados, te ayudaremos a entender cómo está compuesto realmente tu cuerpo, más allá del peso en la balanza.",
 
-        nombre: "CienciaFit – Orientación nutricional", 
+                detalles: [
 
-        descripcion: "Una asesoría enfocada en potenciar tu rendimiento físico y alcanzar tus objetivos corporales a través de estrategias nutricionales deportivas seguras, basadas en evidencia científica. No es una dieta médica, sino una guía inteligente y adaptada para que uses la nutrición como combustible para tu cuerpo y tu entrenamiento.", 
+                    "Medición corporal completa con balanza de bioimpedancia: Porcentaje de grasa corporal, Porcentaje de masa muscular, Porcentaje de agua corporal, Metabolismo basal, Edad metabólica, Peso ideal estimado, Masa ósea, etc.",
 
-        detalles: [ 
+                    "Interpretación científica de los resultados: Análisis de los datos obtenidos. Explicación de qué significa cada valor para tu salud, rendimiento y objetivos. Comparación con rangos óptimos basados en evidencia científica.",
 
-            "Entrevista inicial: Objetivos físicos y deportivos. Hábitos alimenticios actuales. Historial de salud y restricciones alimentarias. Preferencias, estilo de vida y disponibilidad de alimentos.", 
+                    "Informe digital CienciaFit: Documento visual y sencillo que resume tus resultados. Recomendaciones iniciales para mejorar tu composición corporal y rendimiento. Conceptos básicos explicados de forma clara para que entiendas lo que ocurre en tu cuerpo.",
 
-            "Cálculo estimado de requerimientos energéticos: Basado en tus datos personales, actividad física y mediciones de bioimpedancia. Estimación de calorías, proteínas, carbohidratos y grasas recomendadas según objetivo.", 
+                    "Plan de acción sugerido: Sugerencias de próximos pasos: tipo de entrenamiento ideal, hábitos de alimentación, hidratación y sueño, según tus resultados (IPORTANTE: no incluye planificacion de ejercicios ni planificacion nutricional)."
 
-            "Orientación en distribución de macronutrientes: Reparto sugerido por tiempos de comida y horarios de entrenamiento. Enfoque práctico: qué priorizar antes y después de entrenar, y cómo adaptar tus comidas.", 
+                ],
 
-            "Estrategias y recomendaciones personalizadas: Ideas de alimentos recomendados según objetivo. Tips de organización de comidas, snacks deportivos, hidratación y suplementación básica (cuando aplique).", 
+                paraQuien: "Personas que quieren conocer su estado real antes de empezar a entrenar o cambiar hábitos. Deportistas que buscan controlar su evolución con datos reales. Cualquiera que desee un diagnóstico preciso y comprensible de su composición corporal.",
 
-            "Plan de acción inicial: Guía resumida con indicaciones concretas que puedes aplicar desde el primer día." 
+                Modalidad: "Presencial (puede ser online en caso de que poseas datos de bioimpedancia que quieras analizar)"
 
-        ], 
+            },
 
-        paraQuien: "Personas activas que buscan mejorar su rendimiento, composición corporal y recuperación con una nutrición adecuada. Deportistas amateur o de rendimiento que necesitan estructurar su alimentación alrededor del entrenamiento. Quienes quieren aprender a organizar su dieta de forma estratégica, sin dietas extremas o improvisadas.", 
+            2: {
 
-    }, 
+                nombre: "CienciaFit – Rutina a tu medida",
 
-    4: { 
+                descripcion: "Este servicio es un laboratorio de entrenamiento adaptado a tu cuerpo, objetivos y estilo de vida.",
 
-        nombre: "CienciaFit — Pack Premium", 
+                detalles: [
 
-        descripcion: "Es la fusión de nuestros servicios anteriores, combinando asesoría nutricional y planificación de entrenamiento personalizada. Con este plan optimizarás las dos variables más importantes del progreso físico: alimentación y entrenamiento. Además, realizarás mediciones periódicas para seguir tus avances de forma precisa y constante.", 
+                    "Entrevista inicial: Objetivos personales, Nivel actual de condición física, Tiempo disponible, historial deportivo y limitaciones físicas, Gustos, preferencias y contexto.",
 
-        detalles: [ 
+                    "Diseño de plan de entrenamiento 100% personalizado: Rutina estructurada con ejercicios adaptados a tu nivel y recursos. Indicaciones de series, repeticiones, tiempos de descanso y progresión. Distribución semanal optimizada.",
 
-            "Entrevista inicial: Análisis de tus objetivos a largo plazo. Revisión de tu historia de entrenamiento y hábitos alimenticios. Ajuste de expectativas realistas y alcanzables.", 
+                    "Justificación científica de tu programa: Explicación clara y profesional de por qué se usan ciertos métodos, rangos de repeticiones, progresiones o combinaciones de ejercicios. Relación directa entre lo que haces y los resultados que buscas.",
 
-            "Evaluación inicial detallada: Mediciones de bioimpedancia (porcentaje de grasa, masa muscular, metabolismo basal, etc.). Análisis físico general para determinar el punto de partida.", 
+                    "Material complementario: Fichas o videos explicativos de los ejercicios (según disponibilidad). Consejos de técnica, respiración y control de cargas. Estrategias de recuperación y movilidad.",
 
-            "Planificación de objetivos a corto, mediano y largo plazo: Establecimiento de metas específicas y medibles (ej. reducción de grasa en X semanas, aumento de masa muscular, mejora del rendimiento en deportes, etc.). Definición de estrategias nutricionales y de entrenamiento adaptadas a esos objetivos.", 
+                    "Revisión mensual: Esto incluye mediciones de bioimpedancia (solo en modalidad presencial) y circunferencia muscular con la intencion de cuantificar el progreso."
 
-            "Ajustes al plan de entrenamiento: Diseño de rutinas de entrenamiento adaptadas a tu evolución en fuerza, resistencia, movilidad y otras capacidades. Ajustes periódicos en ejercicios, series, repeticiones y métodos para maximizar resultados y evitar estancamientos.", 
+                ],
 
-            "Ajustes nutricionales periódicos: Análisis y revisión mensual de tus necesidades energéticas. Ajuste de las recomendaciones nutricionales según los avances o dificultades (por ejemplo, modificaciones en la cantidad de calorías, distribución de macronutrientes, etc.). Sugerencias para optimizar la recuperación, rendimiento y salud digestiva.", 
+                paraQuien: "Personas que buscan un plan estructurado y seguro para empezar a entrenar o mejorar su rendimiento. Deportistas que desean optimizar su programa con respaldo científico. Quienes se han estancado o lesionado por rutinas genéricas o mal diseñadas.",
 
-            "Reuniones de seguimiento personalizadas: Consultas quincenales (por videollamada o presencial, según la ubicación). Revisión de tus progresos a nivel físico, rendimiento y adherencia al plan. Aclaración de dudas y cambios en los hábitos alimenticios o de entrenamiento.", 
+            },
 
-            "Informe de progreso: Reporte visual con datos sobre tu evolución: cambios en la composición corporal, fuerza, resistencia, movilidad, etc. Gráficas comparativas de las mediciones iniciales con las actuales.", 
+            3: {
 
-            "Soporte 24/7 para consultas rápidas: Acceso a un canal exclusivo para hacer preguntas rápidas sobre nutrición, entrenamiento o dudas cotidianas. Asesoría en tiempo real por WhatsApp." 
+                nombre: "CienciaFit – Orientación nutricional",
 
-        ], 
+                descripcion: "Una asesoría enfocada en potenciar tu rendimiento físico y alcanzar tus objetivos corporales a través de estrategias nutricionales deportivas seguras, basadas en evidencia científica. No es una dieta médica, sino una guía inteligente y adaptada para que uses la nutrición como combustible para tu cuerpo y tu entrenamiento.",
 
-        paraQuien: "Deportistas: Que quieren llegar al siguiente nivel con un seguimiento completo.", 
+                detalles: [
 
-    } 
+                    "Entrevista inicial: Objetivos físicos y deportivos. Hábitos alimenticios actuales. Historial de salud y restricciones alimentarias. Preferencias, estilo de vida y disponibilidad de alimentos.",
 
-}; 
+                    "Cálculo estimado de requerimientos energéticos: Basado en tus datos personales, actividad física y mediciones de bioimpedancia. Estimación de calorías, proteínas, carbohidratos y grasas recomendadas según objetivo.",
 
- 
+                    "Orientación en distribución de macronutrientes: Reparto sugerido por tiempos de comida y horarios de entrenamiento. Enfoque práctico: qué priorizar antes y después de entrenar, y cómo adaptar tus comidas.",
 
-const modal = document.getElementById("info-modal"); 
+                    "Estrategias y recomendaciones personalizadas: Ideas de alimentos recomendados según objetivo. Tips de organización de comidas, snacks deportivos, hidratación y suplementación básica (cuando aplique).",
 
-const modalBodyContent = document.getElementById("modal-body-content"); 
+                    "Plan de acción inicial: Guía resumida con indicaciones concretas que puedes aplicar desde el primer día."
 
-const closeModalBtn = document.getElementById("close-modal-btn"); 
+                ],
 
-const modalContactButton = document.getElementById("modal-contact-button"); 
+                paraQuien: "Personas activas que buscan mejorar su rendimiento, composición corporal y recuperación con una nutrición adecuada. Deportistas amateur o de rendimiento que necesitan estructurar su alimentación alrededor del entrenamiento. Quienes quieren aprender a organizar su dieta de forma estratégica, sin dietas extremas o improvisadas.",
 
-const servicioBtns = document.querySelectorAll(".solicitar-info-btn"); 
+            },
 
-const subjectInput = document.getElementById('subject'); // Obtener el campo de asunto 
+            4: {
 
- 
+                nombre: "CienciaFit — Pack Premium",
 
-servicioBtns.forEach(btn => { 
+                descripcion: "Es la fusión de nuestros servicios anteriores, combinando asesoría nutricional y planificación de entrenamiento personalizada. Con este plan optimizarás las dos variables más importantes del progreso físico: alimentación y entrenamiento. Además, realizarás mediciones periódicas para seguir tus avances de forma precisa y constante.",
 
-    btn.addEventListener("click", () => { 
+                detalles: [
 
-        const servicioId = parseInt(btn.dataset.service); 
+                    "Entrevista inicial: Análisis de tus objetivos a largo plazo. Revisión de tu historia de entrenamiento y hábitos alimenticios. Ajuste de expectativas realistas y alcanzables.",
 
-        mostrarInformacionServicio(servicioId); 
+                    "Evaluación inicial detallada: Mediciones de bioimpedancia (porcentaje de grasa, masa muscular, metabolismo basal, etc.). Análisis físico general para determinar el punto de partida.",
 
-    }); 
+                    "Planificación de objetivos a corto, mediano y largo plazo: Establecimiento de metas específicas y medibles (ej. reducción de grasa en X semanas, aumento de masa muscular, mejora del rendimiento en deportes, etc.). Definición de estrategias nutricionales y de entrenamiento adaptadas a esos objetivos.",
 
-}); 
+                    "Ajustes al plan de entrenamiento: Diseño de rutinas de entrenamiento adaptadas a tu evolución en fuerza, resistencia, movilidad y otras capacidades. Ajustes periódicos en ejercicios, series, repeticiones y métodos para maximizar resultados y evitar estancamientos.",
 
- 
+                    "Ajustes nutricionales periódicos: Análisis y revisión mensual de tus necesidades energéticas. Ajuste de las recomendaciones nutricionales según los avances o dificultades (por ejemplo, modificaciones en la cantidad de calorías, distribución de macronutrientes, etc.). Sugerencias para optimizar la recuperación, rendimiento y salud digestiva.",
 
-closeModalBtn.addEventListener("click", () => { 
+                    "Reuniones de seguimiento personalizadas: Consultas quincenales (por videollamada o presencial, según la ubicación). Revisión de tus progresos a nivel físico, rendimiento y adherencia al plan. Aclaración de dudas y cambios en los hábitos alimenticios o de entrenamiento.",
 
-    modal.style.display = "none"; 
+                    "Informe de progreso: Reporte visual con datos sobre tu evolución: cambios en la composición corporal, fuerza, resistencia, movilidad, etc. Gráficas comparativas de las mediciones iniciales con las actuales.",
 
-}); 
+                    "Soporte 24/7 para consultas rápidas: Acceso a un canal exclusivo para hacer preguntas rápidas sobre nutrición, entrenamiento o dudas cotidianas. Asesoría en tiempo real por WhatsApp."
 
- 
+                ],
 
-window.addEventListener("click", (event) => { 
+                paraQuien: "Deportistas: Que quieren llegar al siguiente nivel con un seguimiento completo.",
 
-    if (event.target === modal) { 
+            }
 
-        modal.style.display = "none"; 
+        };
 
-    } 
 
-}); 
 
- 
+        const modal = document.getElementById("info-modal");
 
-// Modificación del evento click para el botón "Agendar Servicio" 
+        const modalBodyContent = document.getElementById("modal-body-content");
 
-modalContactButton.addEventListener("click", () => { 
+        const closeModalBtn = document.getElementById("close-modal-btn");
 
-    const serviceName = modalContactButton.dataset.serviceName; // Obtener el nombre del servicio 
+        const modalContactButton = document.getElementById("modal-contact-button");
 
-    if (serviceName) { 
+        const servicioBtns = document.querySelectorAll(".solicitar-info-btn");
 
-        subjectInput.value = `Consulta sobre: ${serviceName}`; // Rellenar el campo de asunto 
+        const subjectInput = document.getElementById('subject'); // Obtener el campo de asunto 
 
-    } 
 
-    window.location.href = "#contacto"; // Navegar a la sección de contacto 
 
-    modal.style.display = "none"; // Cerrar el modal 
+        servicioBtns.forEach(btn => {
 
-}); 
+            btn.addEventListener("click", () => {
 
- 
+                const servicioId = parseInt(btn.dataset.service);
 
-function mostrarInformacionServicio(id) { 
+                mostrarInformacionServicio(servicioId);
 
-    const servicio = servicioInfo[id]; 
+            });
 
-    if (servicio) { 
+        });
 
-        let html = `<h2>${servicio.nombre}</h2> 
+
+
+        closeModalBtn.addEventListener("click", () => {
+
+            modal.style.display = "none";
+
+        });
+
+
+
+        window.addEventListener("click", (event) => {
+
+            if (event.target === modal) {
+
+                modal.style.display = "none";
+
+            }
+
+        });
+
+
+
+        // Modificación del evento click para el botón "Agendar Servicio" 
+
+        modalContactButton.addEventListener("click", () => {
+
+            const serviceName = modalContactButton.dataset.serviceName; // Obtener el nombre del servicio 
+
+            if (serviceName) {
+
+                subjectInput.value = `Consulta sobre: ${serviceName}`; // Rellenar el campo de asunto 
+
+            }
+
+            window.location.href = "#contacto"; // Navegar a la sección de contacto 
+
+            modal.style.display = "none"; // Cerrar el modal 
+
+        });
+
+
+
+        function mostrarInformacionServicio(id) {
+
+            const servicio = servicioInfo[id];
+
+            if (servicio) {
+
+                let html = `<h2>${servicio.nombre}</h2> 
 
                     <p>${servicio.descripcion}</p> 
 
                     <h3>Detalles:</h3> 
 
-                    <ul>`; 
+                    <ul>`;
 
-        servicio.detalles.forEach(detalle => { 
+                servicio.detalles.forEach(detalle => {
 
-            html += `<li>${detalle}</li>`; 
+                    html += `<li>${detalle}</li>`;
 
-        }); 
+                });
 
-        html += `</ul>`; 
+                html += `</ul>`;
 
-        html += `<p><strong>¿Para quién es?</strong> ${servicio.paraQuien}</p>`; 
+                html += `<p><strong>¿Para quién es?</strong> ${servicio.paraQuien}</p>`;
 
-        if (servicio.Modalidad) { // Usar Modalidad en lugar de formatoDigital 
+                if (servicio.Modalidad) { // Usar Modalidad en lugar de formatoDigital 
 
-            html += `<p><strong>Modalidad:</strong> ${servicio.Modalidad}</p>`; 
+                    html += `<p><strong>Modalidad:</strong> ${servicio.Modalidad}</p>`;
 
-        } 
+                }
 
-        modalBodyContent.innerHTML = html; 
+                modalBodyContent.innerHTML = html;
 
-        // Almacenar el nombre del servicio en un atributo data del botón de contacto del modal 
+                // Almacenar el nombre del servicio en un atributo data del botón de contacto del modal 
 
-        modalContactButton.dataset.serviceName = servicio.nombre; 
+                modalContactButton.dataset.serviceName = servicio.nombre;
 
-        modal.style.display = "block"; 
+                modal.style.display = "block";
 
-    } else { 
+            } else {
 
-        modalBodyContent.innerHTML = "<p>No se encontró información del servicio.</p>"; 
+                modalBodyContent.innerHTML = "<p>No se encontró información del servicio.</p>";
 
-        modal.style.display = "block"; 
+                modal.style.display = "block";
 
-    } 
+            }
 
-} 
+        }
 
- 
+
 
         // Código del menú hamburguesa 
 
-        const hamburgerBtn = document.getElementById("hamburger-btn"); 
+        const hamburgerBtn = document.getElementById("hamburger-btn");
 
-        const mobileMenu = document.getElementById("mobile-menu"); 
+        const mobileMenu = document.getElementById("mobile-menu");
 
-        const closeMenuBtn = document.getElementById("close-menu-btn"); 
+        const closeMenuBtn = document.getElementById("close-menu-btn");
 
-        const mobileMenuLinks = mobileMenu.querySelectorAll("a"); 
+        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
 
-        const navLinks = document.querySelectorAll('.nav-links a'); 
+        const navLinks = document.querySelectorAll('.nav-links a');
 
- 
 
-        function toggleMobileMenu() { 
 
-            mobileMenu.classList.toggle("hidden"); 
+        function toggleMobileMenu() {
 
-        } 
+            mobileMenu.classList.toggle("hidden");
 
- 
+        }
 
-        hamburgerBtn.addEventListener("click", toggleMobileMenu); 
 
-        closeMenuBtn.addEventListener("click", toggleMobileMenu); 
 
-        mobileMenuLinks.forEach(link => { 
+        hamburgerBtn.addEventListener("click", toggleMobileMenu);
 
-            link.addEventListener("click", toggleMobileMenu); 
+        closeMenuBtn.addEventListener("click", toggleMobileMenu);
 
-        }); 
+        mobileMenuLinks.forEach(link => {
 
-        navLinks.forEach(link => { 
+            link.addEventListener("click", toggleMobileMenu);
 
-            link.addEventListener("click", function() { 
+        });
+
+        navLinks.forEach(link => {
+
+            link.addEventListener("click", function () {
 
                 // Remove active class from all links 
 
-                navLinks.forEach(navLink => navLink.classList.remove('active')); 
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
 
                 // Add active class to the clicked link 
 
-                this.classList.add('active'); 
+                this.classList.add('active');
 
-            }); 
+            });
 
-        }); 
+        });
 
- 
 
-        document.addEventListener('click', (event) => { 
 
-            if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(event.target) && event.target !== hamburgerBtn) { 
+        document.addEventListener('click', (event) => {
 
-                toggleMobileMenu(); 
+            if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(event.target) && event.target !== hamburgerBtn) {
 
-            } 
+                toggleMobileMenu();
 
-        }); 
+            }
 
- 
+        });
+
+
 
         // Código para el formulario de contacto 
 
-        const contactForm = document.getElementById('contact-form'); 
+        const contactForm = document.getElementById('contact-form');
 
-        const nameInput = document.getElementById('name'); 
+        const nameInput = document.getElementById('name');
 
-        const emailInput = document.getElementById('email'); 
+        const emailInput = document.getElementById('email');
 
         // subjectInput ya está definido arriba 
 
-        const messageInput = document.getElementById('message'); 
+        const messageInput = document.getElementById('message');
 
-        const nameError = document.getElementById('name-error'); 
+        const nameError = document.getElementById('name-error');
 
-        const emailError = document.getElementById('email-error'); 
+        const emailError = document.getElementById('email-error');
 
-        const subjectError = document.getElementById('subject-error'); 
+        const subjectError = document.getElementById('subject-error');
 
-        const messageError = document.getElementById('message-error'); 
-
- 
-
-        function validateName() { 
-
-            if (nameInput.value.trim() === '') { 
-
-                nameError.textContent = 'Por favor, ingresa tu nombre.'; 
-
-                return false; 
-
-            } 
-
-            nameError.textContent = ''; 
-
-            return true; 
-
-        } 
-
- 
-
-        function validateEmail() { 
-
-            const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/; 
-
-            if (emailInput.value.trim() === '') { 
-
-                emailError.textContent = 'Por favor, ingresa tu correo electrónico.'; 
-
-                return false; 
-
-            } else if (!emailRegex.test(emailInput.value.trim())) { 
-
-                emailError.textContent = 'Por favor, ingresa un correo electrónico válido.'; 
-
-                return false; 
-
-            } 
-
-            emailError.textContent = ''; 
-
-            return true; 
-
-        } 
-
- 
-
-        function validateSubject() { 
-
-            if (subjectInput.value.trim() === '') { 
-
-                subjectError.textContent = 'Por favor, ingresa el asunto del mensaje.'; 
-
-                return false; 
-
-            } 
-
-            subjectError.textContent = ''; 
-
-            return true; 
-
-        } 
-
- 
-
-        function validateMessage() { 
-
-            if (messageInput.value.trim() === '') { 
-
-                messageError.textContent = 'Por favor, ingresa tu mensaje.'; 
-
-                return false; 
-
-            } 
-
-            messageError.textContent = ''; 
-
-            return true; 
-
-        } 
-
- 
-
-        nameInput.addEventListener('input', validateName); 
-
-        emailInput.addEventListener('input', validateEmail); 
-
-        subjectInput.addEventListener('input', validateSubject); 
-
-        messageInput.addEventListener('input', validateMessage); 
-
- 
+        const messageError = document.getElementById('message-error');
 
 
-    </script> 
 
-</body> 
+        function validateName() {
 
-</html> 
+            if (nameInput.value.trim() === '') {
+
+                nameError.textContent = 'Por favor, ingresa tu nombre.';
+
+                return false;
+
+            }
+
+            nameError.textContent = '';
+
+            return true;
+
+        }
+
+
+
+        function validateEmail() {
+
+            const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+
+            if (emailInput.value.trim() === '') {
+
+                emailError.textContent = 'Por favor, ingresa tu correo electrónico.';
+
+                return false;
+
+            } else if (!emailRegex.test(emailInput.value.trim())) {
+
+                emailError.textContent = 'Por favor, ingresa un correo electrónico válido.';
+
+                return false;
+
+            }
+
+            emailError.textContent = '';
+
+            return true;
+
+        }
+
+
+
+        function validateSubject() {
+
+            if (subjectInput.value.trim() === '') {
+
+                subjectError.textContent = 'Por favor, ingresa el asunto del mensaje.';
+
+                return false;
+
+            }
+
+            subjectError.textContent = '';
+
+            return true;
+
+        }
+
+
+
+        function validateMessage() {
+
+            if (messageInput.value.trim() === '') {
+
+                messageError.textContent = 'Por favor, ingresa tu mensaje.';
+
+                return false;
+
+            }
+
+            messageError.textContent = '';
+
+            return true;
+
+        }
+
+
+
+        nameInput.addEventListener('input', validateName);
+
+        emailInput.addEventListener('input', validateEmail);
+
+        subjectInput.addEventListener('input', validateSubject);
+
+        messageInput.addEventListener('input', validateMessage);
+
+
+
+        const formulario = document.getElementById('contact-form');
+
+        formulario.addEventListener('submit', async function (event) {
+            event.preventDefault(); // Evita la redirección
+
+            const formData = new FormData(formulario);
+
+            try {
+                const response = await fetch(formulario.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    alert('¡Mensaje enviado con éxito!');
+                    formulario.reset(); // Limpia el formulario
+                } else {
+                    alert('Hubo un error al enviar el mensaje. Intenta de nuevo.');
+                }
+            } catch (error) {
+                alert('Hubo un error al enviar el mensaje. Intenta de nuevo.');
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
